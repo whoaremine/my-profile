@@ -713,7 +713,6 @@ const SKILL_LABELS = {
 };
 
 const heroContact = {
-  name: 'Kane Kai Li',
   email: '953422128@qq.com',
   phone: '15822052259'
 };
@@ -721,8 +720,9 @@ const heroContact = {
 // ========== RESUME CONTENT (bilingual) ==========
 const I18N = {
   zh: {
-    pageTitle: 'Kane Kai Li · 简历',
+    pageTitle: '李凯 · 简历',
     hero: {
+      name: '李凯',
       role: '技术负责人 / 全栈工程师',
       bio: '',
       location: '广州'
@@ -854,6 +854,7 @@ DevOps 与 CI/CD
   en: {
     pageTitle: 'Kane Kai Li · Resume',
     hero: {
+      name: 'Kane Kai Li',
       role: 'Technical Lead / Full Stack Engineer',
       bio: '',
       location: 'Guangzhou, China'
@@ -1007,7 +1008,7 @@ function buildData(l) {
   const content = I18N[l];
   return {
     hero: {
-      name: heroContact.name,
+      name: content.hero.name,
       email: heroContact.email,
       phone: heroContact.phone,
       role: content.hero.role,
