@@ -202,47 +202,53 @@
     background: var(--accent);
     z-index: 2;
     box-shadow: 0 0 0 4px rgba(196,131,42,0.15);
-    animation: dotBreathe 2.8s ease-in-out infinite;
   }
 
-  /* 呼吸灯：外圈光晕扩散并淡出 */
+  /* 呼吸灯：软光晕在圆点周围周期性收放（只动 transform / opacity，GPU 合成，微信内置浏览器也能跑） */
   .tl-dot::before {
     content: '';
     position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,131,42,0.55) 0%, rgba(196,131,42,0.22) 38%, rgba(196,131,42,0) 70%);
+    pointer-events: none;
+    z-index: -1;
+    will-change: transform, opacity;
+    animation: dotGlow 2.8s ease-in-out infinite;
+  }
+
+  /* 第二层：一圈描边向外扩散并淡出 */
+  .tl-ring {
+    position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: var(--accent);
+    border: 1.5px solid rgba(196,131,42,0.85);
     pointer-events: none;
-    animation: dotHalo 2.8s ease-out infinite;
+    will-change: transform, opacity;
+    animation: dotRing 2.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
   }
 
-  .tl-item:nth-child(2) .tl-dot,
-  .tl-item:nth-child(2) .tl-dot::before { animation-delay: 0.35s; }
-  .tl-item:nth-child(3) .tl-dot,
-  .tl-item:nth-child(3) .tl-dot::before { animation-delay: 0.7s; }
-  .tl-item:nth-child(4) .tl-dot,
-  .tl-item:nth-child(4) .tl-dot::before { animation-delay: 1.05s; }
+  .tl-item:nth-child(2) .tl-dot::before,
+  .tl-item:nth-child(2) .tl-ring { animation-delay: 0.35s; }
+  .tl-item:nth-child(3) .tl-dot::before,
+  .tl-item:nth-child(3) .tl-ring { animation-delay: 0.7s; }
+  .tl-item:nth-child(4) .tl-dot::before,
+  .tl-item:nth-child(4) .tl-ring { animation-delay: 1.05s; }
 
-  @keyframes dotBreathe {
-    0%, 100% {
-      box-shadow: 0 0 0 4px rgba(196,131,42,0.15), 0 0 0 rgba(196,131,42,0);
-      filter: brightness(1);
-    }
-    50% {
-      box-shadow: 0 0 0 5px rgba(196,131,42,0.22), 0 0 12px 2px rgba(196,131,42,0.45);
-      filter: brightness(1.2);
-    }
+  @keyframes dotGlow {
+    0%, 100% { transform: scale(0.78); opacity: 0.35; }
+    50%      { transform: scale(1.18); opacity: 1; }
   }
 
-  @keyframes dotHalo {
-    0%   { transform: scale(1);   opacity: 0.55; }
-    70%  { transform: scale(2.8); opacity: 0; }
-    100% { transform: scale(2.8); opacity: 0; }
+  @keyframes dotRing {
+    0%   { transform: scale(1);   opacity: 0.8; }
+    70%  { transform: scale(3.4); opacity: 0; }
+    100% { transform: scale(3.4); opacity: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .tl-dot, .tl-dot::before { animation: none; }
-    .tl-dot::before { display: none; }
+    .tl-dot::before { animation: none; opacity: 0.55; transform: none; }
+    .tl-ring { display: none; }
   }
 
   .tl-dot::after {
@@ -637,8 +643,8 @@
     .edu-card, .cert-card { box-shadow: none !important; break-inside: avoid; }
     .edu-card:hover, .cert-card:hover { transform: none !important; }
     .edu-card::before { display: none !important; }
-    .tl-dot { animation: none !important; }
-    .tl-dot::before { display: none !important; }
+    .tl-dot::before { animation: none !important; opacity: 0.5 !important; transform: none !important; }
+    .tl-ring { display: none !important; }
   }
 
   /* ========== RESPONSIVE ========== */
@@ -1144,7 +1150,7 @@ function renderTimeline() {
   document.getElementById('timelineList').innerHTML = data.timeline.map(function (item) {
     return [
       '<div class="tl-item">',
-      '  <div class="tl-dot"></div>',
+      '  <div class="tl-dot"><span class="tl-ring"></span></div>',
       '  <div class="tl-card">',
       '    <div class="tl-icon">' + (icons[item.icon] || icons.briefcase) + '</div>',
       '    <div class="tl-date">' + esc(item.date) + '</div>',
