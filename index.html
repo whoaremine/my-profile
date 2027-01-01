@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0a09;
+    --card: #141210;
+    --card2: #1c1915;
+    --text: #f0eae0;
+    --text-muted: #7a7268;
+    --accent: #C4832A;
+    --border: rgba(240,234,224,0.08);
+    --font-display: 'DM Serif Display', 'Georgia', serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== LAYOUT ========== */
+  .page {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 380px;
+    min-width: 380px;
+    padding: 64px 48px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+  }
+
+  .sidebar-name {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .sidebar-role {
+    font-size: 1rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .sidebar-bio {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .sidebar-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .sidebar-info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .sidebar-info-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .sidebar-info-item a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .sidebar-info-item a:hover { color: var(--accent); }
+
+  /* Skills */
+  .sidebar-skills-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .sidebar-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .sidebar-skill {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: rgba(196,131,42,0.08);
+    border: 1px solid rgba(196,131,42,0.15);
+    color: var(--accent);
+  }
+
+  /* Sidebar CTA */
+  .sidebar-cta {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: #d4942f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(196,131,42,0.25);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ========== MAIN ========== */
+  .main {
+    flex: 1;
+    padding: 64px 80px;
+    position: relative;
+  }
+
+  /* Section headers */
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 48px;
+    letter-spacing: -0.02em;
+  }
+
+  /* ========== TIMELINE SECTION ========== */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .timeline-items {
+    position: relative;
+  }
+
+  .timeline-svg-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible;
+  }
+
+  .timeline-svg-container svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tl-item {
+    position: relative;
+    z-index: 1;
+    padding: 0 0 0 56px;
+    margin-bottom: 40px;
+    transition: all 0.3s;
+  }
+
+  .tl-item:hover .tl-card {
+    border-color: rgba(196,131,42,0.25);
+    transform: translateX(4px);
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    z-index: 2;
+    box-shadow: 0 0 0 4px rgba(196,131,42,0.15);
+  }
+
+  .tl-dot::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 18px;
+    width: 1px;
+    height: calc(100% + 48px);
+    background: linear-gradient(to bottom, var(--accent), rgba(196,131,42,0.05));
+    z-index: 0;
+  }
+
+  .tl-item:last-child .tl-dot::after { display: none; }
+
+  .tl-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    transition: all 0.3s ease;
+  }
+
+  .tl-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(196,131,42,0.1);
+    margin-bottom: 14px;
+  }
+
+  .tl-icon svg {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+  }
+
+  .tl-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .tl-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .tl-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .tl-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    white-space: pre-line;
+  }
+
+  /* ========== SKILLS SECTION (main) ========== */
+  .skills-section-main {
+    margin-top: 72px;
+    margin-bottom: 72px;
+  }
+
+  .skill-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .skill-cat-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .skill-cat-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-cat-item {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: rgba(196,131,42,0.06);
+    border: 1px solid rgba(196,131,42,0.1);
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .skill-cat-item:hover {
+    color: var(--accent);
+    border-color: rgba(196,131,42,0.3);
+  }
+
+  /* ========== EDUCATION ========== */
+  .edu-section {
+    margin-top: 72px;
+    margin-bottom: 72px;
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), rgba(196,131,42,0.2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .edu-card:hover {
+    border-color: rgba(196,131,42,0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .edu-card:hover::before { opacity: 1; }
+
+  .edu-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(196,131,42,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .edu-icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--accent);
+  }
+
+  .edu-degree {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+
+  .edu-school {
+    font-size: 0.95rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .edu-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .edu-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .edu-meta-item {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    background: rgba(196,131,42,0.08);
+    color: var(--text-muted);
+    border: 1px solid rgba(196,131,42,0.1);
+  }
+
+  .edu-details {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ========== CERTIFICATES ========== */
+  .cert-section {
+    margin-top: 72px;
+    margin-bottom: 72px;
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .cert-card:hover {
+    border-color: rgba(196,131,42,0.25);
+    transform: translateY(-2px);
+  }
+
+  .cert-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(196,131,42,0.2), rgba(196,131,42,0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cert-badge svg {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+  }
+
+  .cert-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cert-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .cert-issuer {
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .cert-date {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .cert-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+
+  .cert-link:hover { opacity: 0.8; }
+
+  .cert-link svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ========== CONTACT ========== */
+  .contact-section {
+    border-top: 1px solid var(--border);
+    padding-top: 56px;
+  }
+
+  .contact-heading {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-sub {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 16px;
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ========== EDIT MODE ========== */
+  .toolbar-fixed {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    display: flex;
+    gap: 10px;
+  }
+
+  .toolbar-fixed button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(240,234,224,0.12);
+    background: rgba(20,18,16,0.95);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  .toolbar-fixed button:hover {
+    border-color: var(--accent);
+  }
+
+  .toolbar-fixed button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0c0a09;
+  }
+
+  body.editing [data-editable] {
+    outline: 1px dashed rgba(196,131,42,0.3);
+    outline-offset: 3px;
+    border-radius: 4px;
+    cursor: text;
+  }
+
+  body.editing [data-editable]:focus {
+    outline: 2px solid var(--accent);
+    background: rgba(196,131,42,0.04);
+  }
+
+  .edit-actions {
+    display: none;
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  body.editing .edit-actions { display: flex; }
+
+  .edit-actions button {
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .edit-actions .btn-add { color: var(--accent); border-color: rgba(196,131,42,0.3); }
+  .edit-actions .btn-add:hover { background: rgba(196,131,42,0.15); }
+  .edit-actions .btn-del { color: #c0392b; border-color: rgba(192,57,43,0.3); }
+  .edit-actions .btn-del:hover { background: rgba(192,57,43,0.1); }
+
+  .btn-add-tl { display: none; }
+  body.editing .btn-add-tl { display: inline-flex; }
+
+  /* ========== PRINT ========== */
+  @media print {
+    @page { margin: 16mm; size: A4; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .toolbar-fixed, .edit-actions { display: none !important; }
+    body.editing [data-editable] { outline: none !important; }
+    .page { display: block !important; }
+    .sidebar { width: 100% !important; min-width: auto !important; position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border) !important; padding: 32px !important; }
+    .main { padding: 32px !important; }
+    .tl-item .tl-card:hover { transform: none !important; }
+    .edu-card, .cert-card { box-shadow: none !important; break-inside: avoid; }
+    .edu-card:hover, .cert-card:hover { transform: none !important; }
+    .edu-card::before { display: none !important; }
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .page { flex-direction: column; }
+    .sidebar { width: 100%; min-width: auto; position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 40px 24px; }
+    .main { padding: 40px 24px; }
+    .sidebar-name { font-size: 2rem; }
+    .section-heading { font-size: 1.8rem; }
+    .contact-heading { font-size: 1.6rem; }
+    .tl-item { padding-left: 40px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+    .footer { flex-direction: column; gap: 8px; text-align: center; }
+    .toolbar-fixed { top: 8px; right: 8px; }
+    .toolbar-fixed button { padding: 8px 14px; font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Toolbar -->
+<div class="toolbar-fixed">
+  <button id="btnEdit" onclick="toggleEdit()">✏️ 编辑</button>
+  <button onclick="exportPDF()">📄 导出 PDF</button>
+</div>
+
+<div class="page">
+
+  <!-- ====== SIDEBAR ====== -->
+  <aside class="sidebar">
+    <h1 class="sidebar-name" data-editable contenteditable="false">Kane Kai Li</h1>
+    <p class="sidebar-role" data-editable contenteditable="false">Technical Lead / Full Stack Engineer</p>
+    <p class="sidebar-bio" data-editable contenteditable="false"></p>
+
+    <div class="sidebar-info">
+      <div class="sidebar-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-editable contenteditable="false">广州</span>
+      </div>
+      <div class="sidebar-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <a href="mailto:953422128@qq.com" data-editable contenteditable="false">953422128@qq.com</a>
+      </div>
+      <div class="sidebar-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:15822052259" data-editable contenteditable="false">15822052259</a>
+      </div>
+    </div>
+
+    <p class="sidebar-skills-title" data-editable contenteditable="false">Skills</p>
+    <div class="sidebar-skills" id="sidebarSkills"></div>
+  </aside>
+
+  <!-- ====== MAIN ====== -->
+  <main class="main">
+
+    <!-- Timeline -->
+    <section class="timeline">
+      <p class="section-label" data-editable contenteditable="false">Timeline</p>
+      <h2 class="section-heading" data-editable contenteditable="false">Experience & Education</h2>
+
+      <div class="timeline-items" id="timelineList"></div>
+
+      <button class="btn btn-outline btn-add-tl" style="margin-top:12px" onclick="addTimelineItem()">+ 添加经历</button>
+    </section>
+
+    <!-- Education -->
+    <section class="edu-section">
+      <p class="section-label" data-editable contenteditable="false">Education</p>
+      <h2 class="section-heading" data-editable contenteditable="false">Academic Background</h2>
+      <div class="edu-grid" id="eduGrid"></div>
+      <button class="btn btn-outline btn-add-tl" style="margin-top:12px" onclick="addEduItem()">+ 添加教育经历</button>
+    </section>
+
+    <!-- Certificates -->
+    <section class="cert-section">
+      <p class="section-label" data-editable contenteditable="false">Certificates</p>
+      <h2 class="section-heading" data-editable contenteditable="false">Licenses & Certifications</h2>
+      <div class="cert-grid" id="certGrid"></div>
+      <button class="btn btn-outline btn-add-tl" style="margin-top:12px" onclick="addCertItem()">+ 添加证书</button>
+    </section>
+
+    <!-- Companies -->
+    <section class="cert-section">
+      <p class="section-label" data-editable contenteditable="false">Companies</p>
+      <h2 class="section-heading" data-editable contenteditable="false">Work History</h2>
+      <div class="cert-grid" id="companyGrid"></div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills-section-main">
+      <p class="section-label" data-editable contenteditable="false">Skills</p>
+      <h2 class="section-heading" data-editable contenteditable="false">Capabilities</h2>
+      <div class="skill-categories" id="skillCats"></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ========== DATA ==========
+const defaultData = {
+  hero: {
+    name: 'Kane Kai Li',
+    role: 'Technical Lead / Full Stack Engineer',
+    bio: '',
+    location: '广州',
+    email: '953422128@qq.com',
+    phone: '15822052259',
+  },
+  sidebarSkills: ['Java', 'JavaScript', 'HTML', 'JSP', 'SQL', 'React', 'Ant Design', 'Jest', 'Enzyme', 'jQuery', 'Ajax', 'Easyui Datagrid', 'ZTree', 'Spring Boot', 'Spring Data', 'Spring Cloud', 'Dubbo', 'Zookeeper', 'Spring MVC', 'Redis', 'MongoDB', 'PostgreSQL', 'MySQL', 'Oracle', 'SQL Server', 'DB2', 'Linux', 'Nginx', 'Docker', 'K8s', 'Jenkins', 'Groovy', 'PCF', 'WebSphere', 'Tomcat', 'Selenium', 'Selenide', 'Cypress', 'Karate', 'Newman', 'E2E Test', 'RESTful', 'WebService', 'RabbitMQ', 'Grafana', 'AppDynamics', 'Postman', 'Burp Suite', 'Maven', 'Ant', 'Git', 'SVN', 'Node', 'Power Platform', 'GCP', 'Pub/Sub', 'GitHub Copilot', 'Cursor', 'ChatGPT', 'Claude', 'Codeium', 'AI-Assisted Development'],
+  sectionTitles: {
+    timelineLabel: 'Timeline',
+    timelineHeading: 'Experience & Education',
+    eduLabel: 'Education',
+    eduHeading: 'Academic Background',
+    certLabel: 'Certificates',
+    certHeading: 'Licenses & Certifications',
+    skillsLabel: 'Skills',
+    skillsHeading: 'Capabilities'
+  },
+  timeline: [
+    {
+      icon: 'briefcase',
+      date: '2024 – 2026',
+      title: 'Tech Lead / Team Lead',
+      subtitle: '汇丰软件',
+      desc: '多栈平台开发与系统集成\n带领团队完成 DCP 平台业务开发，负责汇丰对公信贷系统的信用评级与财报信息模块的端到端交付，技术栈覆盖 Java（Spring Boot）、React 前端、低代码平台 等多种技术路线。主导跨部门系统集成项目，在多技术栈混合架构下打通多兄弟部门间的数据与流程壁垒；基于 GCP、Kubernetes 等云原生技术栈，设计并落地多系统全链路日志追踪方案，显著提升分布式环境下的问题定位效率与运维可观测性。\n\n低代码平台建设与推广\n深入掌握 Power Platform 技术栈，基于 Power Apps、Auto Flow、Connector 完成多项核心功能开发与交付。赋能团队成员掌握 Power Platform 开发及发布能力，向 Global 团队开展技术分享，并协助其他团队完成平台建设。\n\nAI 驱动研发转型\n主导团队 AI 转型，搭建团队内部 MCP Tools 与 Skill 知识库，组建并带领 AI 专项团队。采用 Vibecoding 模式（借助 Copilot、OpenCode 等 AI Coding Agent）快速建设 Monitor 系统，用于监控各测试系统运行状态，实现从开发到投产的极速交付。推动 AI 赋能研发全流程，提升团队整体交付效率。'
+    },
+    {
+      icon: 'briefcase',
+      date: '2021 – 2023',
+      title: 'Senior Software Engineer',
+      subtitle: '汇丰软件',
+      desc: '主导汇丰批发信贷审批系统对外 API 建设，在已有审批系统基础上封装标准化 RESTful API，使用户摆脱多国复杂 UI 界面，通过简洁的本地化界面完成信贷申请并实现放款目标。全面负责技术选型、项目初期架构搭建、DevOps 及自动化测试体系建设。\n\n微服务架构设计\n基于 Spring Boot 构建 4 个微服务组件：\n- cais-gatekeeper — 路由鉴权网关\n- cais-orchestration — 服务编排\n- cais-validation — 规则校验引擎\n- cais-import — 数据导入服务\n\n采用 Docker + Kubernetes 容器化部署投产，使用 Karate BDD 框架完成 API 质量测试。\n\n技术攻坚与优化\n基于 Java 反射 + JdbcTemplate 自研轻量级 ORM 处理框架，解决老系统手写 SQL 的低效问题，显著提升数据访问层开发效率。设计并实现 API 异步处理流程，利用 MongoDB 记录申请创建→推荐→完成三阶段状态，API 调用方发起后立即获得成功响应，再通过查询接口异步获取处理结果，提升接口响应速度与用户体验。\n\n可观测性建设\n搭建 Grafana 监控组件，采集 API 访问数据并配置调用量折线图仪表盘，为系统稳定性提供可视化保障。\n\nDevOps 与 CI/CD\n深入研究 K8s 部署的 Jenkins Libraries，整合代码打包、测试、漏洞扫描、发布全流程，优化 Groovy Jenkinsfile，实现蓝绿部署与 Pod 自动伸缩。基于 Jenkins + CloudBees 构建从开发到上线的全自动 DevOps 流水线，一键触发自动化部署、测试、上线审批、生产部署、健康检查及用户通知。\n\n交付成果\n项目成功交付至 印度、马来西亚、香港、英国 的批发信贷用户，将用户从复杂的 Carm 主系统中解放，极大简化了多国信贷申请流程。'
+    },
+    {
+      icon: 'briefcase',
+      date: '2020',
+      title: 'Senior Software Engineer',
+      subtitle: '汇丰软件',
+      desc: '项目初始化与技术选型\n组织并参与新项目研发，负责整体框架搭建与技术选型。基于 Spring Boot + Spring Data + React + Ant Design + SQL Server/PostgreSQL 构建项目基础架构，使用 Jenkins 搭建 CI/CD Pipeline 并基于 PCF (Pivotal Cloud Foundry) 云平台发布，实现项目开发与部署全流程自动化。\n\n自动化测试体系\n搭建端到端自动化测试框架（TestNG + Selenide + Allure Report），配合 Jenkins 测试 CI/CD Pipeline，组织团队完成端到端自动化测试覆盖。同时搭建前端 React 单元测试框架（Jest + Enzyme），实现从开发到上线的全自动化质量保障。\n\n性能优化与 JVM 调优\n分析任务跑批模块性能瓶颈，重构核心逻辑——弃用 Spring Data JPA 在批量数据转化模块中的使用，改用 JdbcTemplate 手动优化 SQL 执行效率。深入分析并解决 JVM 内存/GC 问题，保障上游系统每日数百万级数据的稳定跑批。\n\n生产问题攻坚\n解决项目上线期大批量数据导出报错问题，弃用前端 npm 导出方案，改用 POI + Java 流式处理 实现服务端导出，彻底解决内存溢出与超时问题。\n\n数据库迁移\n主导完成从 SQL Server 到 PostgreSQL 的全量数据迁移，包括代码中各 SQL 方言的兼容性分析与逐条转化。利用 Docker + PostgreSQL 快速搭建迁移测试环境，高效验证迁移正确性。\n\n平台迁移准备\n年末主导部署平台切换预研，系统研究从 PCF 到 Kubernetes 的迁移注意事项，为后续容器化改造奠定基础。'
+    },
+    {
+      icon: 'briefcase',
+      date: '2016 – 2020',
+      title: 'Full Stack Engineer',
+      subtitle: '天津软通动力 · 财务公司软件研发部',
+      desc: '财务核心系统研发与集团司库交付\n\n核心系统功能开发\n负责财务公司 存款准备金模块 全功能开发，涵盖准备金率维护、准备金账户维护、利率基础设置、准备金确认书制作。调用同业用款接口完成人行准备金缴存与退回及会计记账。准备金与同业用款模块通过 Dubbo + Zookeeper 实现分布式服务调用。\n\n主导 计提与结息模块 开发改造，支持活期、协定分段、自营贷款、委托贷款、定期、通知、保证金账户等多种利息计算方式。攻克多业务并发结息导致的回滚不完全问题——统一结息记录、账户标记、交易顺序控制，采用 数据库乐观锁 保证计息正确性。\n\n参与信贷功能需求与评审，完成详细/概要设计，带领新人完成开发。技术栈：Spring + Spring MVC + iBatis + Dubbo + Zookeeper + Redis + jQuery + Bootstrap + HTML。针对 Dubbo 远程调用中多外部接口部分失败导致的业务不一致，设计 反向补偿机制——异常时手动 Rollback 并标记调用方回滚，保障分布式事务最终一致性。\n\n集团司库平台建设与驻场交付（南航）\n公司中标南航财务公司及集团司库项目，代表研发团队驻场支持上线工作。搭建集团司库基线架构，采用 Spring Boot + iBatis + MySQL 按业务模块分包，践行微服务理念；使用 Dubbo + RabbitMQ 分发基础数据，市场行情与主数据模块对接南航外部 MQ。\n\n带领现场团队完成个性化功能开发，包括 国资委大额资金报送模块；开发 RESTful 接口 对接南航外部 Oracle 系统，实现账户科目与交易凭证同步。深入对比 WebService、HttpURLConnection、HttpClient 等多种外部调用方式。解决数据迁移过程中新旧系统差异问题，确保业务数据平滑过渡。\n\n协助完成 Linux 环境 Tomcat 集群部署，自主研发日志截取、压缩、打包及自动传输工具；负责 Linux 测试环境搭建（数据库、Tomcat、JDK、Nginx）。'
+    }
+  ],
+  education: [
+    {
+      icon: 'graduation',
+      degree: '计算机科学与技术',
+      school: '天津师范大学',
+      location: '天津',
+      date: '2012 – 2016',
+      meta: ['软件工程', 'Java', 'C语言', '数据库', '教师资格证'],
+      details: '主修计算机科学与技术，软件工程方向，专业课涵盖Java、C语言、数据库、数据结构、操作系统、计算机网络等。辅修教师教育学，取得教师资格证。'
+    }
+  ],
+  certificates: [
+    {
+      name: '企业互联网架构ACP证书',
+      issuer: '阿里云',
+      date: '',
+      link: ''
+    },
+    {
+      name: 'Safe DevOps 证书',
+      issuer: '',
+      date: '',
+      link: ''
+    },
+    {
+      name: '计算机三级证书',
+      issuer: '天津人社局',
+      date: '',
+      link: ''
+    },
+    {
+      name: '高级中学信息技术教师资格证',
+      issuer: '',
+      date: '',
+      link: ''
+    }
+  ],
+  companies: [
+    {
+      name: '汇丰软件中国',
+      department: 'CIB-CCM',
+      date: '2020 – 2026'
+    },
+    {
+      name: '天津软通动力',
+      department: '财务公司软件研发部',
+      date: '2016 – 2019'
+    }
+  ],
+  skillCats: [
+    {
+      label: 'Languages',
+      items: ['Java', 'JavaScript', 'HTML', 'JSP', 'SQL']
+    },
+    {
+      label: 'Frontend',
+      items: ['React', 'Ant Design', 'Jest', 'Enzyme', 'jQuery', 'Ajax', 'Easyui Datagrid', 'ZTree']
+    },
+    {
+      label: 'Backend',
+      items: ['Spring Boot', 'Spring Data', 'Spring Cloud', 'Dubbo', 'Zookeeper', 'Spring MVC']
+    },
+    {
+      label: 'Database',
+      items: ['Redis', 'MongoDB', 'PostgreSQL', 'MySQL', 'Oracle', 'SQL Server', 'DB2']
+    },
+    {
+      label: 'DevOps & Deployment',
+      items: ['Linux', 'Nginx', 'Docker', 'K8s', 'Jenkins', 'Groovy', 'PCF', 'WebSphere', 'Tomcat', 'GCP']
+    },
+    {
+      label: 'Testing',
+      items: ['Selenium', 'Selenide', 'Cypress', 'Karate', 'Newman', 'Jest', 'Enzyme', 'E2E Test']
+    },
+    {
+      label: 'Integration & Monitoring',
+      items: ['RESTful', 'WebService', 'RabbitMQ', 'GCP Pub/Sub', 'Grafana', 'AppDynamics', 'Postman', 'Burp Suite']
+    },
+    {
+      label: 'Build & Tools',
+      items: ['Maven', 'Ant', 'Git', 'SVN', 'Node', 'Power Platform']
+    },
+    {
+      label: 'AI Coding',
+      items: ['GitHub Copilot', 'Cursor', 'ChatGPT', 'Claude', 'Codeium', 'AI-Assisted Development']
+    }
+  ]
+};
+
+let data = JSON.parse(JSON.stringify(defaultData));
+let editing = false;
+
+// ========== SVG ICONS ==========
+const icons = {
+  briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
+  graduation: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
+  award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
+  external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+};
+
+// ========== RENDER ==========
+function renderAll() {
+  renderSidebar();
+  renderTimeline();
+  renderEducation();
+  renderCertificates();
+  renderCompanies();
+  renderSkillCats();
+  updateEditable();
+}
+
+function renderSidebar() {
+  document.querySelector('.sidebar-name').textContent = data.hero.name;
+  document.querySelector('.sidebar-role').textContent = data.hero.role;
+  document.querySelector('.sidebar-bio').textContent = data.hero.bio;
+  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(1) span').textContent = data.hero.location;
+  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(2) a').textContent = data.hero.email;
+  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(2) a').href = 'mailto:' + data.hero.email;
+  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(3) a').textContent = data.hero.phone;
+  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(3) a').href = 'tel:' + data.hero.phone;
+
+  const skillsEl = document.getElementById('sidebarSkills');
+  skillsEl.innerHTML = data.sidebarSkills.map((s, i) =>
+    '<span class="sidebar-skill" data-editable contenteditable="' + editing + '">' + esc(s) +
+    (editing ? '<span style="display:inline;margin-left:6px;color:#c0392b;cursor:pointer;font-size:0.85rem" onclick="removeSidebarSkill(' + i + ')">&times;</span>' : '') +
+    '</span>'
+  ).join('');
+  if (editing) {
+    skillsEl.insertAdjacentHTML('beforeend', '<button class="btn-add-tl" style="padding:5px 14px;border-radius:20px;font-size:0.8rem;background:transparent;border:1px dashed rgba(196,131,42,0.4);color:var(--accent);cursor:pointer;font-family:var(--font-body)" onclick="addSidebarSkill()">+ Add skill</button>');
+  }
+
+  // Section titles
+  document.querySelector('.section-label').textContent = data.sectionTitles.timelineLabel;
+  document.querySelector('.section-heading').textContent = data.sectionTitles.timelineHeading;
+  document.querySelector('.edu-section .section-label').textContent = data.sectionTitles.eduLabel;
+  document.querySelector('.edu-section .section-heading').textContent = data.sectionTitles.eduHeading;
+  document.querySelector('.cert-section .section-label').textContent = data.sectionTitles.certLabel;
+  document.querySelector('.cert-section .section-heading').textContent = data.sectionTitles.certHeading;
+  document.querySelector('.skills-section-main .section-label').textContent = data.sectionTitles.skillsLabel;
+  document.querySelector('.skills-section-main .section-heading').textContent = data.sectionTitles.skillsHeading;
+}
+
+function renderTimeline() {
+  const container = document.getElementById('timelineList');
+  container.innerHTML = data.timeline.map((item, idx) => `
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">${icons[item.icon] || icons.briefcase}</div>
+        <div class="tl-date" data-editable contenteditable="${editing}">${esc(item.date)}</div>
+        <div class="tl-title" data-editable contenteditable="${editing}">${esc(item.title)}</div>
+        <div class="tl-subtitle" data-editable contenteditable="${editing}">${esc(item.subtitle)}</div>
+        <div class="tl-desc" data-editable contenteditable="${editing}">${esc(item.desc)}</div>
+        <div class="edit-actions">
+          <button class="btn-del" onclick="removeTimelineItem(${idx})">删除</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderEducation() {
+  const container = document.getElementById('eduGrid');
+  container.innerHTML = data.education.map((item, idx) => `
+    <div class="edu-card">
+      <div class="edu-icon">${icons[item.icon] || icons.graduation}</div>
+      <div class="edu-degree" data-editable contenteditable="${editing}">${esc(item.degree)}</div>
+      <div class="edu-school" data-editable contenteditable="${editing}">${esc(item.school)} · ${esc(item.location)}</div>
+      <div class="edu-date" data-editable contenteditable="${editing}">${esc(item.date)}</div>
+      <div class="edu-meta">
+        ${item.meta.map(m => `<span class="edu-meta-item" data-editable contenteditable="${editing}">${esc(m)}${editing ? '<span style="display:inline;margin-left:4px;color:#c0392b;cursor:pointer;font-size:0.7rem" onclick="event.stopPropagation();this.closest(\'.edu-meta-item\').remove()">&times;</span>' : ''}</span>`).join('')}
+        ${editing ? '<button class="btn-add-tl" style="padding:4px 10px;border-radius:6px;font-size:0.72rem;background:transparent;border:1px dashed rgba(196,131,42,0.4);color:var(--accent);cursor:pointer;font-family:var(--font-mono)" onclick="addEduMeta(' + idx + ')">+</button>' : ''}
+      </div>
+      <div class="edu-details" data-editable contenteditable="${editing}">${esc(item.details)}</div>
+      <div class="edit-actions">
+        <button class="btn-del" onclick="removeEduItem(${idx})">删除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCertificates() {
+  const container = document.getElementById('certGrid');
+  container.innerHTML = data.certificates.map((item, idx) => `
+    <div class="cert-card">
+      <div class="cert-badge">${icons.award}</div>
+      <div class="cert-info">
+        <div class="cert-name" data-editable contenteditable="${editing}">${esc(item.name)}</div>
+        <div class="cert-issuer" data-editable contenteditable="${editing}">${esc(item.issuer)}</div>
+        <div class="cert-date" data-editable contenteditable="${editing}">${esc(item.date)}</div>
+        ${item.link ? '<a href="' + esc(item.link) + '" target="_blank" class="cert-link" data-editable contenteditable="' + editing + '">' + icons.external + ' View credential</a>' : ''}
+        <div class="edit-actions">
+          <button class="btn-del" onclick="removeCertItem(${idx})">删除</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCompanies() {
+  const container = document.getElementById('companyGrid');
+  container.innerHTML = data.companies.map((item, idx) => `
+    <div class="cert-card">
+      <div class="cert-badge">${icons.award}</div>
+      <div class="cert-info">
+        <div class="cert-name" data-editable contenteditable="${editing}">${esc(item.name)}</div>
+        <div class="cert-issuer" data-editable contenteditable="${editing}">${esc(item.department)}</div>
+        <div class="cert-date" data-editable contenteditable="${editing}">${esc(item.date)}</div>
+        <div class="edit-actions">
+          <button class="btn-del" onclick="removeCompanyItem(${idx})">删除</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderSkillCats() {
+  const container = document.getElementById('skillCats');
+  container.innerHTML = data.skillCats.map((cat, ci) => `
+    <div>
+      <div class="skill-cat-label" data-editable contenteditable="${editing}">${esc(cat.label)}</div>
+      <div class="skill-cat-items">
+        ${cat.items.map((item, ii) => `
+          <span class="skill-cat-item" data-editable contenteditable="${editing}">${esc(item)}${editing ? '<span style="display:inline;margin-left:6px;color:#c0392b;cursor:pointer;font-size:0.8rem" onclick="removeSkillItem(' + ci + ',' + ii + ')">&times;</span>' : ''}</span>
+        `).join('')}
+        ${editing ? '<button class="btn-add-tl" style="padding:8px 18px;border-radius:8px;font-size:0.8rem;background:transparent;border:1px dashed rgba(196,131,42,0.4);color:var(--accent);cursor:pointer;font-family:var(--font-body)" onclick="addSkillItem(' + ci + ')">+ Add</button>' : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateEditable() {
+  document.querySelectorAll('[data-editable]').forEach(el => {
+    el.contentEditable = editing ? 'true' : 'false';
+  });
+  const btn = document.getElementById('btnEdit');
+  if (editing) {
+    btn.textContent = '✅ 完成';
+    btn.classList.add('active');
+    document.body.classList.add('editing');
+  } else {
+    btn.textContent = '✏️ 编辑';
+    btn.classList.remove('active');
+    document.body.classList.remove('editing');
+  }
+}
+
+// ========== EDIT ==========
+function toggleEdit() {
+  if (editing) saveAll();
+  editing = !editing;
+  renderAll();
+}
+
+function saveAll() {
+  // Hero
+  data.hero.name = document.querySelector('.sidebar-name').textContent.trim() || data.hero.name;
+  data.hero.role = document.querySelector('.sidebar-role').textContent.trim();
+  data.hero.bio = document.querySelector('.sidebar-bio').textContent.trim();
+  data.hero.location = document.querySelector('.sidebar-info .sidebar-info-item:nth-child(1) span').textContent.trim();
+  data.hero.email = document.querySelector('.sidebar-info .sidebar-info-item:nth-child(2) a').textContent.trim();
+  data.hero.phone = document.querySelector('.sidebar-info .sidebar-info-item:nth-child(3) a').textContent.trim();
+
+  // Sidebar skills
+  data.sidebarSkills = Array.from(document.querySelectorAll('#sidebarSkills .sidebar-skill')).map(s => s.textContent.replace(/×.*$/, '').trim()).filter(Boolean);
+
+  // Section titles
+  data.sectionTitles.timelineLabel = document.querySelector('.section-label').textContent.trim();
+  data.sectionTitles.timelineHeading = document.querySelector('.section-heading').textContent.trim();
+  data.sectionTitles.eduLabel = document.querySelector('.edu-section .section-label').textContent.trim();
+  data.sectionTitles.eduHeading = document.querySelector('.edu-section .section-heading').textContent.trim();
+  data.sectionTitles.certLabel = document.querySelector('.cert-section .section-label').textContent.trim();
+  data.sectionTitles.certHeading = document.querySelector('.cert-section .section-heading').textContent.trim();
+  data.sectionTitles.skillsLabel = document.querySelector('.skills-section-main .section-label').textContent.trim();
+  data.sectionTitles.skillsHeading = document.querySelector('.skills-section-main .section-heading').textContent.trim();
+
+  // Timeline
+  data.timeline = Array.from(document.querySelectorAll('.tl-card')).map(card => ({
+    icon: data.timeline[Array.from(card.closest('#timelineList').children).indexOf(card.closest('.tl-item'))]?.icon || 'briefcase',
+    date: card.querySelector('.tl-date').textContent.trim(),
+    title: card.querySelector('.tl-title').textContent.trim(),
+    subtitle: card.querySelector('.tl-subtitle').textContent.trim(),
+    desc: card.querySelector('.tl-desc').textContent.trim()
+  }));
+
+  // Education
+  data.education = Array.from(document.querySelectorAll('#eduGrid .edu-card')).map((card, idx) => ({
+    icon: data.education[idx]?.icon || 'graduation',
+    degree: card.querySelector('.edu-degree').textContent.trim(),
+    school: (card.querySelector('.edu-school').textContent.match(/^(.+?) ·/) || [''])[1] || card.querySelector('.edu-school').textContent.trim(),
+    location: (card.querySelector('.edu-school').textContent.match(/· (.+)$/) || ['',''])[1] || '',
+    date: card.querySelector('.edu-date').textContent.trim(),
+    meta: Array.from(card.querySelectorAll('.edu-meta-item')).map(m => m.textContent.replace(/×.*$/, '').trim()).filter(Boolean),
+    details: card.querySelector('.edu-details').textContent.trim()
+  }));
+
+  // Certificates
+  data.certificates = Array.from(document.querySelectorAll('#certGrid .cert-card')).map(card => ({
+    name: card.querySelector('.cert-name').textContent.trim(),
+    issuer: card.querySelector('.cert-issuer').textContent.trim(),
+    date: card.querySelector('.cert-date').textContent.trim(),
+    link: card.querySelector('.cert-link')?.getAttribute('href') || '#'
+  }));
+  data.companies = Array.from(document.querySelectorAll('#companyGrid .cert-card')).map(card => ({
+    name: card.querySelector('.cert-name').textContent.trim(),
+    department: card.querySelector('.cert-issuer').textContent.trim(),
+    date: card.querySelector('.cert-date').textContent.trim()
+  }));
+
+  // Skill cats
+  data.skillCats = Array.from(document.querySelectorAll('#skillCats > div')).map(div => ({
+    label: div.querySelector('.skill-cat-label').textContent.trim(),
+    items: Array.from(div.querySelectorAll('.skill-cat-item')).map(s => s.textContent.replace(/×.*$/, '').trim()).filter(Boolean)
+  }));
+}
+
+// Mutations
+function addTimelineItem() {
+  data.timeline.push({ icon: 'briefcase', date: '2024 – Present', title: 'New Position', subtitle: 'Company · Location', desc: 'Description of your role and achievements.' });
+  saveAll();
+  renderAll();
+}
+
+function removeTimelineItem(idx) {
+  if (confirm('Delete this entry?')) { data.timeline.splice(idx, 1); saveAll(); renderAll(); }
+}
+
+function addEduItem() {
+  data.education.push({ icon: 'graduation', degree: 'Degree Name', school: 'University', location: 'City, ST', date: '2020 – 2024', meta: ['GPA 4.0'], details: 'Description of your studies, thesis, and achievements.' });
+  saveAll();
+  renderAll();
+}
+
+function removeEduItem(idx) {
+  if (confirm('Delete this education entry?')) { data.education.splice(idx, 1); saveAll(); renderAll(); }
+}
+
+function addEduMeta(idx) {
+  const s = prompt('Meta label (e.g. GPA 4.0, Dean\'s List):');
+  if (s?.trim()) { data.education[idx].meta.push(s.trim()); saveAll(); renderAll(); }
+}
+
+function addCertItem() {
+  data.certificates.push({ name: 'Certificate Name', issuer: 'Issuing Organization', date: '2024', link: '#' });
+  saveAll();
+  renderAll();
+}
+
+function removeCertItem(idx) {
+  if (confirm('Delete this certificate?')) { data.certificates.splice(idx, 1); saveAll(); renderAll(); }
+}
+
+function removeCompanyItem(idx) {
+  if (confirm('Delete this company?')) { data.companies.splice(idx, 1); saveAll(); renderAll(); }
+}
+
+function addSidebarSkill() {
+  const s = prompt('Skill name:');
+  if (s?.trim()) { data.sidebarSkills.push(s.trim()); saveAll(); renderAll(); }
+}
+
+function removeSidebarSkill(idx) {
+  data.sidebarSkills.splice(idx, 1); saveAll(); renderAll();
+}
+
+function addSkillItem(ci) {
+  const s = prompt('Item name:');
+  if (s?.trim()) { data.skillCats[ci].items.push(s.trim()); saveAll(); renderAll(); }
+}
+
+function removeSkillItem(ci, ii) {
+  data.skillCats[ci].items.splice(ii, 1); saveAll(); renderAll();
+}
+
+// ========== PDF ==========
+function exportPDF() {
+  if (editing) { saveAll(); editing = false; renderAll(); }
+  window.print();
+}
+
+// ========== UTILS ==========
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// Init
+renderAll();
+</script>
+
+</body>
+</html>
