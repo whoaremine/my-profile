@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio — 2024</title>
+<title>Kane Kai Li · 简历</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -32,6 +32,12 @@
     font-weight: 400;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* 中文界面时给标题类字体补一个中文衬线回退 */
+  html[lang="zh-CN"] {
+    --font-display: 'DM Serif Display', 'Songti SC', 'Noto Serif SC', 'Georgia', serif;
+    --font-body: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif;
   }
 
   /* ========== LAYOUT ========== */
@@ -137,55 +143,6 @@
     color: var(--accent);
   }
 
-  /* Sidebar CTA */
-  .sidebar-cta {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    font-family: var(--font-body);
-    cursor: pointer;
-    transition: all 0.25s;
-    text-decoration: none;
-    border: none;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-    border: 1px solid var(--accent);
-  }
-
-  .btn-primary:hover {
-    background: #d4942f;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(196,131,42,0.25);
-  }
-
-  .btn-outline {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-
-  .btn-outline:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .btn svg { width: 16px; height: 16px; }
-
   /* ========== MAIN ========== */
   .main {
     flex: 1;
@@ -220,25 +177,6 @@
 
   .timeline-items {
     position: relative;
-  }
-
-  .timeline-svg-container {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    overflow: visible;
-  }
-
-  .timeline-svg-container svg {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
   }
 
   .tl-item {
@@ -607,89 +545,50 @@
     color: var(--text-muted);
   }
 
-  /* ========== EDIT MODE ========== */
-  .toolbar-fixed {
+  /* ========== LANGUAGE SWITCH ========== */
+  .lang-switch {
     position: fixed;
     top: 16px;
     right: 16px;
     z-index: 100;
-    display: flex;
-    gap: 10px;
-  }
-
-  .toolbar-fixed button {
-    padding: 10px 18px;
-    border-radius: 8px;
-    border: 1px solid rgba(240,234,224,0.12);
-    background: rgba(20,18,16,0.95);
-    color: var(--text);
-    font-size: 0.85rem;
-    font-family: var(--font-body);
-    cursor: pointer;
-    backdrop-filter: blur(12px);
-    transition: all 0.25s;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-weight: 500;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 10px;
+    border: 1px solid rgba(240,234,224,0.12);
+    background: rgba(20,18,16,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
-  .toolbar-fixed button:hover {
-    border-color: var(--accent);
-  }
-
-  .toolbar-fixed button.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0c0a09;
-  }
-
-  body.editing [data-editable] {
-    outline: 1px dashed rgba(196,131,42,0.3);
-    outline-offset: 3px;
-    border-radius: 4px;
-    cursor: text;
-  }
-
-  body.editing [data-editable]:focus {
-    outline: 2px solid var(--accent);
-    background: rgba(196,131,42,0.04);
-  }
-
-  .edit-actions {
-    display: none;
-    margin-top: 10px;
-    gap: 8px;
-  }
-
-  body.editing .edit-actions { display: flex; }
-
-  .edit-actions button {
-    padding: 5px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--card2);
+  .lang-switch button {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
     font-family: var(--font-body);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
     cursor: pointer;
     transition: all 0.2s;
   }
 
-  .edit-actions .btn-add { color: var(--accent); border-color: rgba(196,131,42,0.3); }
-  .edit-actions .btn-add:hover { background: rgba(196,131,42,0.15); }
-  .edit-actions .btn-del { color: #c0392b; border-color: rgba(192,57,43,0.3); }
-  .edit-actions .btn-del:hover { background: rgba(192,57,43,0.1); }
+  .lang-switch button:hover { color: var(--text); }
 
-  .btn-add-tl { display: none; }
-  body.editing .btn-add-tl { display: inline-flex; }
+  .lang-switch button.active {
+    background: var(--accent);
+    color: #0c0a09;
+  }
 
   /* ========== PRINT ========== */
   @media print {
     @page { margin: 16mm; size: A4; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    .toolbar-fixed, .edit-actions { display: none !important; }
-    body.editing [data-editable] { outline: none !important; }
+    .lang-switch { display: none !important; }
     .page { display: block !important; }
     .sidebar { width: 100% !important; min-width: auto !important; position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border) !important; padding: 32px !important; }
     .main { padding: 32px !important; }
@@ -711,43 +610,43 @@
     .edu-grid { grid-template-columns: 1fr; }
     .cert-grid { grid-template-columns: 1fr; }
     .footer { flex-direction: column; gap: 8px; text-align: center; }
-    .toolbar-fixed { top: 8px; right: 8px; }
-    .toolbar-fixed button { padding: 8px 14px; font-size: 0.78rem; }
+    .lang-switch { top: 8px; right: 8px; }
+    .lang-switch button { padding: 6px 11px; font-size: 0.74rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- Toolbar -->
-<div class="toolbar-fixed">
-  <button id="btnEdit" onclick="toggleEdit()">✏️ 编辑</button>
-  <button onclick="exportPDF()">📄 导出 PDF</button>
+<!-- Language switch -->
+<div class="lang-switch" role="group" aria-label="Language / 语言">
+  <button type="button" data-lang="zh" onclick="setLang('zh')" aria-pressed="false">中文</button>
+  <button type="button" data-lang="en" onclick="setLang('en')" aria-pressed="false">EN</button>
 </div>
 
 <div class="page">
 
   <!-- ====== SIDEBAR ====== -->
   <aside class="sidebar">
-    <h1 class="sidebar-name" data-editable contenteditable="false">Kane Kai Li</h1>
-    <p class="sidebar-role" data-editable contenteditable="false">Technical Lead / Full Stack Engineer</p>
-    <p class="sidebar-bio" data-editable contenteditable="false"></p>
+    <h1 class="sidebar-name">Kane Kai Li</h1>
+    <p class="sidebar-role"></p>
+    <p class="sidebar-bio"></p>
 
     <div class="sidebar-info">
       <div class="sidebar-info-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-        <span data-editable contenteditable="false">广州</span>
+        <span id="heroLocation"></span>
       </div>
       <div class="sidebar-info-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        <a href="mailto:953422128@qq.com" data-editable contenteditable="false">953422128@qq.com</a>
+        <a id="heroEmail" href="mailto:953422128@qq.com">953422128@qq.com</a>
       </div>
       <div class="sidebar-info-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <a href="tel:15822052259" data-editable contenteditable="false">15822052259</a>
+        <a id="heroPhone" href="tel:15822052259">15822052259</a>
       </div>
     </div>
 
-    <p class="sidebar-skills-title" data-editable contenteditable="false">Skills</p>
+    <p class="sidebar-skills-title" id="sidebarSkillsTitle">Skills</p>
     <div class="sidebar-skills" id="sidebarSkills"></div>
   </aside>
 
@@ -756,41 +655,36 @@
 
     <!-- Timeline -->
     <section class="timeline">
-      <p class="section-label" data-editable contenteditable="false">Timeline</p>
-      <h2 class="section-heading" data-editable contenteditable="false">Experience & Education</h2>
-
+      <p class="section-label" id="timelineLabel"></p>
+      <h2 class="section-heading" id="timelineHeading"></h2>
       <div class="timeline-items" id="timelineList"></div>
-
-      <button class="btn btn-outline btn-add-tl" style="margin-top:12px" onclick="addTimelineItem()">+ 添加经历</button>
     </section>
 
     <!-- Education -->
     <section class="edu-section">
-      <p class="section-label" data-editable contenteditable="false">Education</p>
-      <h2 class="section-heading" data-editable contenteditable="false">Academic Background</h2>
+      <p class="section-label" id="eduLabel"></p>
+      <h2 class="section-heading" id="eduHeading"></h2>
       <div class="edu-grid" id="eduGrid"></div>
-      <button class="btn btn-outline btn-add-tl" style="margin-top:12px" onclick="addEduItem()">+ 添加教育经历</button>
     </section>
 
     <!-- Certificates -->
     <section class="cert-section">
-      <p class="section-label" data-editable contenteditable="false">Certificates</p>
-      <h2 class="section-heading" data-editable contenteditable="false">Licenses & Certifications</h2>
+      <p class="section-label" id="certLabel"></p>
+      <h2 class="section-heading" id="certHeading"></h2>
       <div class="cert-grid" id="certGrid"></div>
-      <button class="btn btn-outline btn-add-tl" style="margin-top:12px" onclick="addCertItem()">+ 添加证书</button>
     </section>
 
     <!-- Companies -->
     <section class="cert-section">
-      <p class="section-label" data-editable contenteditable="false">Companies</p>
-      <h2 class="section-heading" data-editable contenteditable="false">Work History</h2>
+      <p class="section-label" id="companyLabel"></p>
+      <h2 class="section-heading" id="companyHeading"></h2>
       <div class="cert-grid" id="companyGrid"></div>
     </section>
 
     <!-- Skills -->
     <section class="skills-section-main">
-      <p class="section-label" data-editable contenteditable="false">Skills</p>
-      <h2 class="section-heading" data-editable contenteditable="false">Capabilities</h2>
+      <p class="section-label" id="skillsLabel"></p>
+      <h2 class="section-heading" id="skillsHeading"></h2>
       <div class="skill-categories" id="skillCats"></div>
     </section>
 
@@ -798,442 +692,484 @@
 </div>
 
 <script>
-// ========== DATA ==========
-const defaultData = {
-  hero: {
-    name: 'Kane Kai Li',
-    role: 'Technical Lead / Full Stack Engineer',
-    bio: '',
-    location: '广州',
-    email: '953422128@qq.com',
-    phone: '15822052259',
-  },
-  sidebarSkills: ['Java', 'JavaScript', 'HTML', 'JSP', 'SQL', 'React', 'Ant Design', 'Jest', 'Enzyme', 'jQuery', 'Ajax', 'Easyui Datagrid', 'ZTree', 'Spring Boot', 'Spring Data', 'Spring Cloud', 'Dubbo', 'Zookeeper', 'Spring MVC', 'Redis', 'MongoDB', 'PostgreSQL', 'MySQL', 'Oracle', 'SQL Server', 'DB2', 'Linux', 'Nginx', 'Docker', 'K8s', 'Jenkins', 'Groovy', 'PCF', 'WebSphere', 'Tomcat', 'Selenium', 'Selenide', 'Cypress', 'Karate', 'Newman', 'E2E Test', 'RESTful', 'WebService', 'RabbitMQ', 'Grafana', 'AppDynamics', 'Postman', 'Burp Suite', 'Maven', 'Ant', 'Git', 'SVN', 'Node', 'Power Platform', 'GCP', 'Pub/Sub', 'GitHub Copilot', 'Cursor', 'ChatGPT', 'Claude', 'Codeium', 'AI-Assisted Development'],
-  sectionTitles: {
-    timelineLabel: 'Timeline',
-    timelineHeading: 'Experience & Education',
-    eduLabel: 'Education',
-    eduHeading: 'Academic Background',
-    certLabel: 'Certificates',
-    certHeading: 'Licenses & Certifications',
-    skillsLabel: 'Skills',
-    skillsHeading: 'Capabilities'
-  },
-  timeline: [
-    {
-      icon: 'briefcase',
-      date: '2024 – 2026',
-      title: 'Tech Lead / Team Lead',
-      subtitle: '汇丰软件',
-      desc: '多栈平台开发与系统集成\n带领团队完成 DCP 平台业务开发，负责汇丰对公信贷系统的信用评级与财报信息模块的端到端交付，技术栈覆盖 Java（Spring Boot）、React 前端、低代码平台 等多种技术路线。主导跨部门系统集成项目，在多技术栈混合架构下打通多兄弟部门间的数据与流程壁垒；基于 GCP、Kubernetes 等云原生技术栈，设计并落地多系统全链路日志追踪方案，显著提升分布式环境下的问题定位效率与运维可观测性。\n\n低代码平台建设与推广\n深入掌握 Power Platform 技术栈，基于 Power Apps、Auto Flow、Connector 完成多项核心功能开发与交付。赋能团队成员掌握 Power Platform 开发及发布能力，向 Global 团队开展技术分享，并协助其他团队完成平台建设。\n\nAI 驱动研发转型\n主导团队 AI 转型，搭建团队内部 MCP Tools 与 Skill 知识库，组建并带领 AI 专项团队。采用 Vibecoding 模式（借助 Copilot、OpenCode 等 AI Coding Agent）快速建设 Monitor 系统，用于监控各测试系统运行状态，实现从开发到投产的极速交付。推动 AI 赋能研发全流程，提升团队整体交付效率。'
-    },
-    {
-      icon: 'briefcase',
-      date: '2021 – 2023',
-      title: 'Senior Software Engineer',
-      subtitle: '汇丰软件',
-      desc: '主导汇丰批发信贷审批系统对外 API 建设，在已有审批系统基础上封装标准化 RESTful API，使用户摆脱多国复杂 UI 界面，通过简洁的本地化界面完成信贷申请并实现放款目标。全面负责技术选型、项目初期架构搭建、DevOps 及自动化测试体系建设。\n\n微服务架构设计\n基于 Spring Boot 构建 4 个微服务组件：\n- cais-gatekeeper — 路由鉴权网关\n- cais-orchestration — 服务编排\n- cais-validation — 规则校验引擎\n- cais-import — 数据导入服务\n\n采用 Docker + Kubernetes 容器化部署投产，使用 Karate BDD 框架完成 API 质量测试。\n\n技术攻坚与优化\n基于 Java 反射 + JdbcTemplate 自研轻量级 ORM 处理框架，解决老系统手写 SQL 的低效问题，显著提升数据访问层开发效率。设计并实现 API 异步处理流程，利用 MongoDB 记录申请创建→推荐→完成三阶段状态，API 调用方发起后立即获得成功响应，再通过查询接口异步获取处理结果，提升接口响应速度与用户体验。\n\n可观测性建设\n搭建 Grafana 监控组件，采集 API 访问数据并配置调用量折线图仪表盘，为系统稳定性提供可视化保障。\n\nDevOps 与 CI/CD\n深入研究 K8s 部署的 Jenkins Libraries，整合代码打包、测试、漏洞扫描、发布全流程，优化 Groovy Jenkinsfile，实现蓝绿部署与 Pod 自动伸缩。基于 Jenkins + CloudBees 构建从开发到上线的全自动 DevOps 流水线，一键触发自动化部署、测试、上线审批、生产部署、健康检查及用户通知。\n\n交付成果\n项目成功交付至 印度、马来西亚、香港、英国 的批发信贷用户，将用户从复杂的 Carm 主系统中解放，极大简化了多国信贷申请流程。'
-    },
-    {
-      icon: 'briefcase',
-      date: '2020',
-      title: 'Senior Software Engineer',
-      subtitle: '汇丰软件',
-      desc: '项目初始化与技术选型\n组织并参与新项目研发，负责整体框架搭建与技术选型。基于 Spring Boot + Spring Data + React + Ant Design + SQL Server/PostgreSQL 构建项目基础架构，使用 Jenkins 搭建 CI/CD Pipeline 并基于 PCF (Pivotal Cloud Foundry) 云平台发布，实现项目开发与部署全流程自动化。\n\n自动化测试体系\n搭建端到端自动化测试框架（TestNG + Selenide + Allure Report），配合 Jenkins 测试 CI/CD Pipeline，组织团队完成端到端自动化测试覆盖。同时搭建前端 React 单元测试框架（Jest + Enzyme），实现从开发到上线的全自动化质量保障。\n\n性能优化与 JVM 调优\n分析任务跑批模块性能瓶颈，重构核心逻辑——弃用 Spring Data JPA 在批量数据转化模块中的使用，改用 JdbcTemplate 手动优化 SQL 执行效率。深入分析并解决 JVM 内存/GC 问题，保障上游系统每日数百万级数据的稳定跑批。\n\n生产问题攻坚\n解决项目上线期大批量数据导出报错问题，弃用前端 npm 导出方案，改用 POI + Java 流式处理 实现服务端导出，彻底解决内存溢出与超时问题。\n\n数据库迁移\n主导完成从 SQL Server 到 PostgreSQL 的全量数据迁移，包括代码中各 SQL 方言的兼容性分析与逐条转化。利用 Docker + PostgreSQL 快速搭建迁移测试环境，高效验证迁移正确性。\n\n平台迁移准备\n年末主导部署平台切换预研，系统研究从 PCF 到 Kubernetes 的迁移注意事项，为后续容器化改造奠定基础。'
-    },
-    {
-      icon: 'briefcase',
-      date: '2016 – 2020',
-      title: 'Full Stack Engineer',
-      subtitle: '天津软通动力 · 财务公司软件研发部',
-      desc: '财务核心系统研发与集团司库交付\n\n核心系统功能开发\n负责财务公司 存款准备金模块 全功能开发，涵盖准备金率维护、准备金账户维护、利率基础设置、准备金确认书制作。调用同业用款接口完成人行准备金缴存与退回及会计记账。准备金与同业用款模块通过 Dubbo + Zookeeper 实现分布式服务调用。\n\n主导 计提与结息模块 开发改造，支持活期、协定分段、自营贷款、委托贷款、定期、通知、保证金账户等多种利息计算方式。攻克多业务并发结息导致的回滚不完全问题——统一结息记录、账户标记、交易顺序控制，采用 数据库乐观锁 保证计息正确性。\n\n参与信贷功能需求与评审，完成详细/概要设计，带领新人完成开发。技术栈：Spring + Spring MVC + iBatis + Dubbo + Zookeeper + Redis + jQuery + Bootstrap + HTML。针对 Dubbo 远程调用中多外部接口部分失败导致的业务不一致，设计 反向补偿机制——异常时手动 Rollback 并标记调用方回滚，保障分布式事务最终一致性。\n\n集团司库平台建设与驻场交付（南航）\n公司中标南航财务公司及集团司库项目，代表研发团队驻场支持上线工作。搭建集团司库基线架构，采用 Spring Boot + iBatis + MySQL 按业务模块分包，践行微服务理念；使用 Dubbo + RabbitMQ 分发基础数据，市场行情与主数据模块对接南航外部 MQ。\n\n带领现场团队完成个性化功能开发，包括 国资委大额资金报送模块；开发 RESTful 接口 对接南航外部 Oracle 系统，实现账户科目与交易凭证同步。深入对比 WebService、HttpURLConnection、HttpClient 等多种外部调用方式。解决数据迁移过程中新旧系统差异问题，确保业务数据平滑过渡。\n\n协助完成 Linux 环境 Tomcat 集群部署，自主研发日志截取、压缩、打包及自动传输工具；负责 Linux 测试环境搭建（数据库、Tomcat、JDK、Nginx）。'
-    }
-  ],
-  education: [
-    {
-      icon: 'graduation',
-      degree: '计算机科学与技术',
-      school: '天津师范大学',
-      location: '天津',
-      date: '2012 – 2016',
-      meta: ['软件工程', 'Java', 'C语言', '数据库', '教师资格证'],
-      details: '主修计算机科学与技术，软件工程方向，专业课涵盖Java、C语言、数据库、数据结构、操作系统、计算机网络等。辅修教师教育学，取得教师资格证。'
-    }
-  ],
-  certificates: [
-    {
-      name: '企业互联网架构ACP证书',
-      issuer: '阿里云',
-      date: '',
-      link: ''
-    },
-    {
-      name: 'Safe DevOps 证书',
-      issuer: '',
-      date: '',
-      link: ''
-    },
-    {
-      name: '计算机三级证书',
-      issuer: '天津人社局',
-      date: '',
-      link: ''
-    },
-    {
-      name: '高级中学信息技术教师资格证',
-      issuer: '',
-      date: '',
-      link: ''
-    }
-  ],
-  companies: [
-    {
-      name: '汇丰软件中国',
-      department: 'CIB-CCM',
-      date: '2020 – 2026'
-    },
-    {
-      name: '天津软通动力',
-      department: '财务公司软件研发部',
-      date: '2016 – 2019'
-    }
-  ],
-  skillCats: [
-    {
-      label: 'Languages',
-      items: ['Java', 'JavaScript', 'HTML', 'JSP', 'SQL']
-    },
-    {
-      label: 'Frontend',
-      items: ['React', 'Ant Design', 'Jest', 'Enzyme', 'jQuery', 'Ajax', 'Easyui Datagrid', 'ZTree']
-    },
-    {
-      label: 'Backend',
-      items: ['Spring Boot', 'Spring Data', 'Spring Cloud', 'Dubbo', 'Zookeeper', 'Spring MVC']
-    },
-    {
-      label: 'Database',
-      items: ['Redis', 'MongoDB', 'PostgreSQL', 'MySQL', 'Oracle', 'SQL Server', 'DB2']
-    },
-    {
-      label: 'DevOps & Deployment',
-      items: ['Linux', 'Nginx', 'Docker', 'K8s', 'Jenkins', 'Groovy', 'PCF', 'WebSphere', 'Tomcat', 'GCP']
-    },
-    {
-      label: 'Testing',
-      items: ['Selenium', 'Selenide', 'Cypress', 'Karate', 'Newman', 'Jest', 'Enzyme', 'E2E Test']
-    },
-    {
-      label: 'Integration & Monitoring',
-      items: ['RESTful', 'WebService', 'RabbitMQ', 'GCP Pub/Sub', 'Grafana', 'AppDynamics', 'Postman', 'Burp Suite']
-    },
-    {
-      label: 'Build & Tools',
-      items: ['Maven', 'Ant', 'Git', 'SVN', 'Node', 'Power Platform']
-    },
-    {
-      label: 'AI Coding',
-      items: ['GitHub Copilot', 'Cursor', 'ChatGPT', 'Claude', 'Codeium', 'AI-Assisted Development']
-    }
-  ]
+// ========== SHARED (language-neutral) ==========
+const SIDEBAR_SKILLS = ['Java', 'JavaScript', 'HTML', 'JSP', 'SQL', 'React', 'Ant Design', 'Jest', 'Enzyme', 'jQuery', 'Ajax', 'Easyui Datagrid', 'ZTree', 'Spring Boot', 'Spring Data', 'Spring Cloud', 'Dubbo', 'Zookeeper', 'Spring MVC', 'Redis', 'MongoDB', 'PostgreSQL', 'MySQL', 'Oracle', 'SQL Server', 'DB2', 'Linux', 'Nginx', 'Docker', 'K8s', 'Jenkins', 'Groovy', 'PCF', 'WebSphere', 'Tomcat', 'Selenium', 'Selenide', 'Cypress', 'Karate', 'Newman', 'E2E Test', 'RESTful', 'WebService', 'RabbitMQ', 'Grafana', 'AppDynamics', 'Postman', 'Burp Suite', 'Maven', 'Ant', 'Git', 'SVN', 'Node', 'Power Platform', 'GCP', 'Pub/Sub', 'GitHub Copilot', 'Cursor', 'ChatGPT', 'Claude', 'Codeium', 'AI-Assisted Development'];
+
+const SKILL_LISTS = [
+  ['Java', 'JavaScript', 'HTML', 'JSP', 'SQL'],
+  ['React', 'Ant Design', 'Jest', 'Enzyme', 'jQuery', 'Ajax', 'Easyui Datagrid', 'ZTree'],
+  ['Spring Boot', 'Spring Data', 'Spring Cloud', 'Dubbo', 'Zookeeper', 'Spring MVC'],
+  ['Redis', 'MongoDB', 'PostgreSQL', 'MySQL', 'Oracle', 'SQL Server', 'DB2'],
+  ['Linux', 'Nginx', 'Docker', 'K8s', 'Jenkins', 'Groovy', 'PCF', 'WebSphere', 'Tomcat', 'GCP'],
+  ['Selenium', 'Selenide', 'Cypress', 'Karate', 'Newman', 'Jest', 'Enzyme', 'E2E Test'],
+  ['RESTful', 'WebService', 'RabbitMQ', 'GCP Pub/Sub', 'Grafana', 'AppDynamics', 'Postman', 'Burp Suite'],
+  ['Maven', 'Ant', 'Git', 'SVN', 'Node', 'Power Platform'],
+  ['GitHub Copilot', 'Cursor', 'ChatGPT', 'Claude', 'Codeium', 'AI-Assisted Development']
+];
+
+const SKILL_LABELS = {
+  zh: ['编程语言', '前端', '后端', '数据库', '运维与部署', '测试', '集成与监控', '构建与工具', 'AI 编程'],
+  en: ['Languages', 'Frontend', 'Backend', 'Database', 'DevOps & Deployment', 'Testing', 'Integration & Monitoring', 'Build & Tools', 'AI Coding']
 };
 
-let data = JSON.parse(JSON.stringify(defaultData));
-let editing = false;
+const heroContact = {
+  name: 'Kane Kai Li',
+  email: '953422128@qq.com',
+  phone: '15822052259'
+};
+
+// ========== RESUME CONTENT (bilingual) ==========
+const I18N = {
+  zh: {
+    pageTitle: 'Kane Kai Li · 简历',
+    hero: {
+      role: '技术负责人 / 全栈工程师',
+      bio: '',
+      location: '广州'
+    },
+    sidebarSkillsTitle: '技能',
+    sectionTitles: {
+      timelineLabel: '时间线',
+      timelineHeading: '经历与教育',
+      eduLabel: '教育',
+      eduHeading: '教育背景',
+      certLabel: '证书',
+      certHeading: '资质与认证',
+      companyLabel: '公司',
+      companyHeading: '工作履历',
+      skillsLabel: '技能',
+      skillsHeading: '能力矩阵'
+    },
+    timeline: [
+      {
+        icon: 'briefcase',
+        date: '2024 – 2026',
+        title: '技术负责人 / 团队负责人',
+        subtitle: '汇丰软件',
+        desc: `多栈平台开发与系统集成
+带领团队完成 DCP 平台业务开发，负责汇丰对公信贷系统的信用评级与财报信息模块的端到端交付，技术栈覆盖 Java（Spring Boot）、React 前端、低代码平台 等多种技术路线。主导跨部门系统集成项目，在多技术栈混合架构下打通多兄弟部门间的数据与流程壁垒；基于 GCP、Kubernetes 等云原生技术栈，设计并落地多系统全链路日志追踪方案，显著提升分布式环境下的问题定位效率与运维可观测性。
+
+低代码平台建设与推广
+深入掌握 Power Platform 技术栈，基于 Power Apps、Auto Flow、Connector 完成多项核心功能开发与交付。赋能团队成员掌握 Power Platform 开发及发布能力，向 Global 团队开展技术分享，并协助其他团队完成平台建设。
+
+AI 驱动研发转型
+主导团队 AI 转型，搭建团队内部 MCP Tools 与 Skill 知识库，组建并带领 AI 专项团队。采用 Vibecoding 模式（借助 Copilot、OpenCode 等 AI Coding Agent）快速建设 Monitor 系统，用于监控各测试系统运行状态，实现从开发到投产的极速交付。推动 AI 赋能研发全流程，提升团队整体交付效率。`
+      },
+      {
+        icon: 'briefcase',
+        date: '2021 – 2023',
+        title: '高级软件工程师',
+        subtitle: '汇丰软件',
+        desc: `主导汇丰批发信贷审批系统对外 API 建设，在已有审批系统基础上封装标准化 RESTful API，使用户摆脱多国复杂 UI 界面，通过简洁的本地化界面完成信贷申请并实现放款目标。全面负责技术选型、项目初期架构搭建、DevOps 及自动化测试体系建设。
+
+微服务架构设计
+基于 Spring Boot 构建 4 个微服务组件：
+- cais-gatekeeper — 路由鉴权网关
+- cais-orchestration — 服务编排
+- cais-validation — 规则校验引擎
+- cais-import — 数据导入服务
+
+采用 Docker + Kubernetes 容器化部署投产，使用 Karate BDD 框架完成 API 质量测试。
+
+技术攻坚与优化
+基于 Java 反射 + JdbcTemplate 自研轻量级 ORM 处理框架，解决老系统手写 SQL 的低效问题，显著提升数据访问层开发效率。设计并实现 API 异步处理流程，利用 MongoDB 记录申请创建→推荐→完成三阶段状态，API 调用方发起后立即获得成功响应，再通过查询接口异步获取处理结果，提升接口响应速度与用户体验。
+
+可观测性建设
+搭建 Grafana 监控组件，采集 API 访问数据并配置调用量折线图仪表盘，为系统稳定性提供可视化保障。
+
+DevOps 与 CI/CD
+深入研究 K8s 部署的 Jenkins Libraries，整合代码打包、测试、漏洞扫描、发布全流程，优化 Groovy Jenkinsfile，实现蓝绿部署与 Pod 自动伸缩。基于 Jenkins + CloudBees 构建从开发到上线的全自动 DevOps 流水线，一键触发自动化部署、测试、上线审批、生产部署、健康检查及用户通知。
+
+交付成果
+项目成功交付至 印度、马来西亚、中国香港、英国 的批发信贷用户，将用户从复杂的 Carm 主系统中解放，极大简化了多国信贷申请流程。`
+      },
+      {
+        icon: 'briefcase',
+        date: '2020',
+        title: '高级软件工程师',
+        subtitle: '汇丰软件',
+        desc: `项目初始化与技术选型
+组织并参与新项目研发，负责整体框架搭建与技术选型。基于 Spring Boot + Spring Data + React + Ant Design + SQL Server/PostgreSQL 构建项目基础架构，使用 Jenkins 搭建 CI/CD Pipeline 并基于 PCF (Pivotal Cloud Foundry) 云平台发布，实现项目开发与部署全流程自动化。
+
+自动化测试体系
+搭建端到端自动化测试框架（TestNG + Selenide + Allure Report），配合 Jenkins 测试 CI/CD Pipeline，组织团队完成端到端自动化测试覆盖。同时搭建前端 React 单元测试框架（Jest + Enzyme），实现从开发到上线的全自动化质量保障。
+
+性能优化与 JVM 调优
+分析任务跑批模块性能瓶颈，重构核心逻辑——弃用 Spring Data JPA 在批量数据转化模块中的使用，改用 JdbcTemplate 手动优化 SQL 执行效率。深入分析并解决 JVM 内存/GC 问题，保障上游系统每日数百万级数据的稳定跑批。
+
+生产问题攻坚
+解决项目上线期大批量数据导出报错问题，弃用前端 npm 导出方案，改用 POI + Java 流式处理 实现服务端导出，彻底解决内存溢出与超时问题。
+
+数据库迁移
+主导完成从 SQL Server 到 PostgreSQL 的全量数据迁移，包括代码中各 SQL 方言的兼容性分析与逐条转化。利用 Docker + PostgreSQL 快速搭建迁移测试环境，高效验证迁移正确性。
+
+平台迁移准备
+年末主导部署平台切换预研，系统研究从 PCF 到 Kubernetes 的迁移注意事项，为后续容器化改造奠定基础。`
+      },
+      {
+        icon: 'briefcase',
+        date: '2016 – 2020',
+        title: '全栈工程师',
+        subtitle: '天津软通动力 · 财务公司软件研发部',
+        desc: `财务核心系统研发与集团司库交付
+
+核心系统功能开发
+负责财务公司 存款准备金模块 全功能开发，涵盖准备金率维护、准备金账户维护、利率基础设置、准备金确认书制作。调用同业用款接口完成人行准备金缴存与退回及会计记账。准备金与同业用款模块通过 Dubbo + Zookeeper 实现分布式服务调用。
+
+主导 计提与结息模块 开发改造，支持活期、协定分段、自营贷款、委托贷款、定期、通知、保证金账户等多种利息计算方式。攻克多业务并发结息导致的回滚不完全问题——统一结息记录、账户标记、交易顺序控制，采用 数据库乐观锁 保证计息正确性。
+
+参与信贷功能需求与评审，完成详细/概要设计，带领新人完成开发。技术栈：Spring + Spring MVC + iBatis + Dubbo + Zookeeper + Redis + jQuery + Bootstrap + HTML。针对 Dubbo 远程调用中多外部接口部分失败导致的业务不一致，设计 反向补偿机制——异常时手动 Rollback 并标记调用方回滚，保障分布式事务最终一致性。
+
+集团司库平台建设与驻场交付（南航）
+公司中标南航财务公司及集团司库项目，代表研发团队驻场支持上线工作。搭建集团司库基线架构，采用 Spring Boot + iBatis + MySQL 按业务模块分包，践行微服务理念；使用 Dubbo + RabbitMQ 分发基础数据，市场行情与主数据模块对接南航外部 MQ。
+
+带领现场团队完成个性化功能开发，包括 国资委大额资金报送模块；开发 RESTful 接口 对接南航外部 Oracle 系统，实现账户科目与交易凭证同步。深入对比 WebService、HttpURLConnection、HttpClient 等多种外部调用方式。解决数据迁移过程中新旧系统差异问题，确保业务数据平滑过渡。
+
+协助完成 Linux 环境 Tomcat 集群部署，自主研发日志截取、压缩、打包及自动传输工具；负责 Linux 测试环境搭建（数据库、Tomcat、JDK、Nginx）。`
+      }
+    ],
+    education: [
+      {
+        icon: 'graduation',
+        degree: '计算机科学与技术',
+        school: '天津师范大学',
+        location: '天津',
+        date: '2012 – 2016',
+        meta: ['软件工程', 'Java', 'C语言', '数据库', '教师资格证'],
+        details: '主修计算机科学与技术，软件工程方向，专业课涵盖Java、C语言、数据库、数据结构、操作系统、计算机网络等。辅修教师教育学，取得教师资格证。'
+      }
+    ],
+    certificates: [
+      { name: '企业互联网架构ACP证书', issuer: '阿里云', date: '', link: '' },
+      { name: 'Safe DevOps 证书', issuer: '', date: '', link: '' },
+      { name: '计算机三级证书', issuer: '天津人社局', date: '', link: '' },
+      { name: '高级中学信息技术教师资格证', issuer: '', date: '', link: '' }
+    ],
+    companies: [
+      { name: '汇丰软件中国', department: 'CIB-CCM', date: '2020 – 2026' },
+      { name: '天津软通动力', department: '财务公司软件研发部', date: '2016 – 2019' }
+    ]
+  },
+
+  en: {
+    pageTitle: 'Kane Kai Li · Resume',
+    hero: {
+      role: 'Technical Lead / Full Stack Engineer',
+      bio: '',
+      location: 'Guangzhou, China'
+    },
+    sidebarSkillsTitle: 'Skills',
+    sectionTitles: {
+      timelineLabel: 'Timeline',
+      timelineHeading: 'Experience & Education',
+      eduLabel: 'Education',
+      eduHeading: 'Academic Background',
+      certLabel: 'Certificates',
+      certHeading: 'Licenses & Certifications',
+      companyLabel: 'Companies',
+      companyHeading: 'Work History',
+      skillsLabel: 'Skills',
+      skillsHeading: 'Capabilities'
+    },
+    timeline: [
+      {
+        icon: 'briefcase',
+        date: '2024 – 2026',
+        title: 'Tech Lead / Team Lead',
+        subtitle: 'HSBC Software',
+        desc: `Multi-stack platform development & system integration
+Led business development on the DCP platform and owned end-to-end delivery of the Credit Rating and Financial Statement modules for HSBC's corporate credit system, covering Java (Spring Boot), React front-end and low-code platforms. Led cross-department system integration programmes, breaking down data and process silos between sibling teams in a hybrid multi-stack architecture. Designed and delivered full-link log tracing across multiple systems on GCP and Kubernetes, significantly improving root-cause analysis and operational observability in a distributed environment.
+
+Low-code platform build-out & enablement
+Built deep expertise in the Power Platform stack, delivering core features with Power Apps, Auto Flow and Connectors. Enabled team members to develop and release on Power Platform, presented to Global teams, and helped other teams stand up their own platforms.
+
+AI-driven engineering transformation
+Led the team's AI transformation: built an internal MCP Tools and Skill knowledge base, and formed and led a dedicated AI squad. Used a vibecoding approach (with Copilot, OpenCode and other AI coding agents) to rapidly build a Monitor system that tracks the health of test systems, delivering from development to production at speed. Drove AI enablement across the full development lifecycle to raise the team's delivery efficiency.`
+      },
+      {
+        icon: 'briefcase',
+        date: '2021 – 2023',
+        title: 'Senior Software Engineer',
+        subtitle: 'HSBC Software',
+        desc: `Led the build-out of external APIs for HSBC's wholesale credit approval system, encapsulating the existing approval system behind standardised RESTful APIs so users no longer have to navigate complex multi-country UIs and can submit credit applications and reach drawdown through a simple localised interface. Owned technology selection, initial architecture, DevOps and automated testing.
+
+Microservice architecture
+Built four microservice components on Spring Boot:
+- cais-gatekeeper — routing & authentication gateway
+- cais-orchestration — service orchestration
+- cais-validation — rule validation engine
+- cais-import — data import service
+
+Containerised with Docker and deployed on Kubernetes; used the Karate BDD framework for API quality testing.
+
+Technical challenges & optimisation
+Built a lightweight ORM framework in-house on Java reflection + JdbcTemplate to address the inefficiency of hand-written SQL in legacy systems, markedly improving data-access-layer productivity. Designed and implemented an asynchronous API flow: MongoDB records the three-stage state (application created → recommended → completed), so callers get an immediate success response and then poll a query API for the result — improving response time and user experience.
+
+Observability
+Set up Grafana monitoring, collected API access data and built call-volume dashboards to give system stability a visual safeguard.
+
+DevOps & CI/CD
+Studied Jenkins Libraries for Kubernetes deployments and consolidated code packaging, testing, vulnerability scanning and release into one flow; optimised the Groovy Jenkinsfile to enable blue-green deployment and automatic pod scaling. Built a fully automated Jenkins + CloudBees DevOps pipeline from development to production, triggering automated deployment, testing, release approval, production rollout, health checks and user notification in one click.
+
+Outcome
+Delivered to wholesale credit users in India, Malaysia, Hong Kong, China and the UK, freeing them from the complex Carm core system and greatly simplifying multi-country credit application processes.`
+      },
+      {
+        icon: 'briefcase',
+        date: '2020',
+        title: 'Senior Software Engineer',
+        subtitle: 'HSBC Software',
+        desc: `Project setup & technology selection
+Organised and drove new project development, owning framework setup and technology selection. Built the base architecture on Spring Boot + Spring Data + React + Ant Design + SQL Server/PostgreSQL; set up CI/CD pipelines with Jenkins and deployed on PCF (Pivotal Cloud Foundry), automating the full development-to-deployment flow.
+
+Automated testing
+Built an end-to-end automation framework (TestNG + Selenide + Allure Report) wired into Jenkins test CI/CD pipelines, and organised the team to reach end-to-end automated coverage. Also built the React unit-testing setup (Jest + Enzyme) for fully automated quality assurance from development to release.
+
+Performance optimisation & JVM tuning
+Analysed bottlenecks in the batch job module and refactored the core logic — dropped Spring Data JPA in the bulk data transformation stage and switched to manually tuned JdbcTemplate SQL. Investigated and resolved JVM memory/GC issues to keep daily multi-million-record batch runs stable for upstream systems.
+
+Production incident fixes
+Resolved large-volume export failures at launch by dropping the front-end npm export in favour of POI + Java streaming on the server side, eliminating out-of-memory errors and timeouts.
+
+Database migration
+Led a full data migration from SQL Server to PostgreSQL, including compatibility analysis of every SQL dialect in the codebase and line-by-line conversion. Stood up a migration test environment with Docker + PostgreSQL to validate correctness efficiently.
+
+Platform migration preparation
+At year end, led research on switching deployment platforms, systematically studying PCF → Kubernetes migration considerations to lay the groundwork for later containerisation.`
+      },
+      {
+        icon: 'briefcase',
+        date: '2016 – 2020',
+        title: 'Full Stack Engineer',
+        subtitle: 'iSoftStone (Tianjin) · Finance Company Software R&D',
+        desc: `Finance core system R&D and group treasury delivery
+
+Core system development
+Built the full Deposits Reserve module for the finance company: reserve ratio maintenance, reserve account maintenance, base interest rate setup and reserve confirmation letters. Integrated with interbank lending APIs to handle PBOC reserve deposits and withdrawals plus accounting entries. Reserve and interbank modules used Dubbo + Zookeeper for distributed service calls.
+
+Led the redevelopment of the Accrual and Interest Settlement modules, supporting demand, agreed-tiered, proprietary loan, entrusted loan, time deposit, notice deposit and margin account interest calculations. Solved incomplete rollbacks under concurrent multi-product settlement by unifying settlement records, account flags and transaction ordering, and used database optimistic locking to guarantee accuracy.
+
+Contributed to credit feature requirements and reviews, produced high-level and detailed designs, and mentored new joiners. Stack: Spring + Spring MVC + iBatis + Dubbo + Zookeeper + Redis + jQuery + Bootstrap + HTML. For inconsistent business state caused by partial failures of multiple external calls inside Dubbo, designed a reverse compensation mechanism — manual rollback on exception plus a caller rollback flag — to guarantee eventual consistency of distributed transactions.
+
+Group treasury platform delivery (on-site at China Southern Airlines)
+The company won the China Southern Airlines finance company and group treasury project; represented the R&D team on site during go-live. Built the group treasury baseline architecture on Spring Boot + iBatis + MySQL, packaging by business module in a microservice spirit; used Dubbo + RabbitMQ to distribute master data, and connected market data and master-data modules to China Southern's external MQ.
+
+Led the on-site team in bespoke development, including the SASAC large-amount capital reporting module; built RESTful APIs to integrate with China Southern's external Oracle system to sync account subjects and transaction vouchers. Compared WebService, HttpURLConnection and HttpClient for external calls. Resolved old/new system differences during data migration to ensure a smooth data transition.
+
+Assisted with Tomcat cluster deployment on Linux and built in-house tooling for log extraction, compression, packaging and automated transfer; set up Linux test environments (database, Tomcat, JDK, Nginx).`
+      }
+    ],
+    education: [
+      {
+        icon: 'graduation',
+        degree: 'Computer Science & Technology',
+        school: 'Tianjin Normal University',
+        location: 'Tianjin',
+        date: '2012 – 2016',
+        meta: ['Software Engineering', 'Java', 'C', 'Database', 'Teacher Certification'],
+        details: 'Majored in Computer Science & Technology with a focus on Software Engineering. Core coursework: Java, C, databases, data structures, operating systems and computer networks. Minored in Education and earned a Teacher Qualification Certificate.'
+      }
+    ],
+    certificates: [
+      { name: 'Enterprise Internet Architecture ACP', issuer: 'Alibaba Cloud', date: '', link: '' },
+      { name: 'Safe DevOps Certificate', issuer: '', date: '', link: '' },
+      { name: 'National Computer Rank Examination Level 3', issuer: "Tianjin Municipal Human Resources and Social Security Bureau", date: '', link: '' },
+      { name: 'Senior High School IT Teacher Qualification Certificate', issuer: '', date: '', link: '' }
+    ],
+    companies: [
+      { name: 'HSBC Software China', department: 'CIB-CCM', date: '2020 – 2026' },
+      { name: 'iSoftStone (Tianjin)', department: 'Finance Company Software R&D', date: '2016 – 2019' }
+    ]
+  }
+};
 
 // ========== SVG ICONS ==========
 const icons = {
   briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
   graduation: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
   award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
-  external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+  external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
 };
 
+// ========== STATE ==========
+let lang = 'zh';
+let data = null;
+
+function pickLang() {
+  try {
+    const saved = localStorage.getItem('resume-lang');
+    if (saved === 'zh' || saved === 'en') return saved;
+  } catch (e) {}
+  return (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+}
+
+function buildData(l) {
+  const content = I18N[l];
+  return {
+    hero: {
+      name: heroContact.name,
+      email: heroContact.email,
+      phone: heroContact.phone,
+      role: content.hero.role,
+      bio: content.hero.bio,
+      location: content.hero.location
+    },
+    pageTitle: content.pageTitle,
+    sidebarSkillsTitle: content.sidebarSkillsTitle,
+    sidebarSkills: SIDEBAR_SKILLS,
+    sectionTitles: content.sectionTitles,
+    timeline: content.timeline,
+    education: content.education,
+    certificates: content.certificates,
+    companies: content.companies,
+    skillCats: SKILL_LABELS[l].map(function (label, i) {
+      return { label: label, items: SKILL_LISTS[i] };
+    })
+  };
+}
+
+function setLang(l) {
+  lang = l;
+  data = buildData(lang);
+  try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  renderAll();
+}
+
 // ========== RENDER ==========
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
 function renderAll() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = data.pageTitle;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-switch button'), function (b) {
+    var on = b.getAttribute('data-lang') === lang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
   renderSidebar();
   renderTimeline();
   renderEducation();
   renderCertificates();
   renderCompanies();
   renderSkillCats();
-  updateEditable();
 }
 
 function renderSidebar() {
+  var t = data.sectionTitles;
   document.querySelector('.sidebar-name').textContent = data.hero.name;
   document.querySelector('.sidebar-role').textContent = data.hero.role;
   document.querySelector('.sidebar-bio').textContent = data.hero.bio;
-  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(1) span').textContent = data.hero.location;
-  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(2) a').textContent = data.hero.email;
-  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(2) a').href = 'mailto:' + data.hero.email;
-  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(3) a').textContent = data.hero.phone;
-  document.querySelector('.sidebar-info .sidebar-info-item:nth-child(3) a').href = 'tel:' + data.hero.phone;
+  document.getElementById('heroLocation').textContent = data.hero.location;
+  var email = document.getElementById('heroEmail');
+  email.textContent = data.hero.email;
+  email.href = 'mailto:' + data.hero.email;
+  var phone = document.getElementById('heroPhone');
+  phone.textContent = data.hero.phone;
+  phone.href = 'tel:' + data.hero.phone;
 
-  const skillsEl = document.getElementById('sidebarSkills');
-  skillsEl.innerHTML = data.sidebarSkills.map((s, i) =>
-    '<span class="sidebar-skill" data-editable contenteditable="' + editing + '">' + esc(s) +
-    (editing ? '<span style="display:inline;margin-left:6px;color:#c0392b;cursor:pointer;font-size:0.85rem" onclick="removeSidebarSkill(' + i + ')">&times;</span>' : '') +
-    '</span>'
-  ).join('');
-  if (editing) {
-    skillsEl.insertAdjacentHTML('beforeend', '<button class="btn-add-tl" style="padding:5px 14px;border-radius:20px;font-size:0.8rem;background:transparent;border:1px dashed rgba(196,131,42,0.4);color:var(--accent);cursor:pointer;font-family:var(--font-body)" onclick="addSidebarSkill()">+ Add skill</button>');
-  }
+  document.getElementById('sidebarSkillsTitle').textContent = data.sidebarSkillsTitle;
+  document.getElementById('sidebarSkills').innerHTML = data.sidebarSkills.map(function (s) {
+    return '<span class="sidebar-skill">' + esc(s) + '</span>';
+  }).join('');
 
-  // Section titles
-  document.querySelector('.section-label').textContent = data.sectionTitles.timelineLabel;
-  document.querySelector('.section-heading').textContent = data.sectionTitles.timelineHeading;
-  document.querySelector('.edu-section .section-label').textContent = data.sectionTitles.eduLabel;
-  document.querySelector('.edu-section .section-heading').textContent = data.sectionTitles.eduHeading;
-  document.querySelector('.cert-section .section-label').textContent = data.sectionTitles.certLabel;
-  document.querySelector('.cert-section .section-heading').textContent = data.sectionTitles.certHeading;
-  document.querySelector('.skills-section-main .section-label').textContent = data.sectionTitles.skillsLabel;
-  document.querySelector('.skills-section-main .section-heading').textContent = data.sectionTitles.skillsHeading;
+  document.getElementById('timelineLabel').textContent = t.timelineLabel;
+  document.getElementById('timelineHeading').textContent = t.timelineHeading;
+  document.getElementById('eduLabel').textContent = t.eduLabel;
+  document.getElementById('eduHeading').textContent = t.eduHeading;
+  document.getElementById('certLabel').textContent = t.certLabel;
+  document.getElementById('certHeading').textContent = t.certHeading;
+  document.getElementById('companyLabel').textContent = t.companyLabel;
+  document.getElementById('companyHeading').textContent = t.companyHeading;
+  document.getElementById('skillsLabel').textContent = t.skillsLabel;
+  document.getElementById('skillsHeading').textContent = t.skillsHeading;
 }
 
 function renderTimeline() {
-  const container = document.getElementById('timelineList');
-  container.innerHTML = data.timeline.map((item, idx) => `
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-card">
-        <div class="tl-icon">${icons[item.icon] || icons.briefcase}</div>
-        <div class="tl-date" data-editable contenteditable="${editing}">${esc(item.date)}</div>
-        <div class="tl-title" data-editable contenteditable="${editing}">${esc(item.title)}</div>
-        <div class="tl-subtitle" data-editable contenteditable="${editing}">${esc(item.subtitle)}</div>
-        <div class="tl-desc" data-editable contenteditable="${editing}">${esc(item.desc)}</div>
-        <div class="edit-actions">
-          <button class="btn-del" onclick="removeTimelineItem(${idx})">删除</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('timelineList').innerHTML = data.timeline.map(function (item) {
+    return [
+      '<div class="tl-item">',
+      '  <div class="tl-dot"></div>',
+      '  <div class="tl-card">',
+      '    <div class="tl-icon">' + (icons[item.icon] || icons.briefcase) + '</div>',
+      '    <div class="tl-date">' + esc(item.date) + '</div>',
+      '    <div class="tl-title">' + esc(item.title) + '</div>',
+      '    <div class="tl-subtitle">' + esc(item.subtitle) + '</div>',
+      '    <div class="tl-desc">' + esc(item.desc) + '</div>',
+      '  </div>',
+      '</div>'
+    ].join('');
+  }).join('');
 }
 
 function renderEducation() {
-  const container = document.getElementById('eduGrid');
-  container.innerHTML = data.education.map((item, idx) => `
-    <div class="edu-card">
-      <div class="edu-icon">${icons[item.icon] || icons.graduation}</div>
-      <div class="edu-degree" data-editable contenteditable="${editing}">${esc(item.degree)}</div>
-      <div class="edu-school" data-editable contenteditable="${editing}">${esc(item.school)} · ${esc(item.location)}</div>
-      <div class="edu-date" data-editable contenteditable="${editing}">${esc(item.date)}</div>
-      <div class="edu-meta">
-        ${item.meta.map(m => `<span class="edu-meta-item" data-editable contenteditable="${editing}">${esc(m)}${editing ? '<span style="display:inline;margin-left:4px;color:#c0392b;cursor:pointer;font-size:0.7rem" onclick="event.stopPropagation();this.closest(\'.edu-meta-item\').remove()">&times;</span>' : ''}</span>`).join('')}
-        ${editing ? '<button class="btn-add-tl" style="padding:4px 10px;border-radius:6px;font-size:0.72rem;background:transparent;border:1px dashed rgba(196,131,42,0.4);color:var(--accent);cursor:pointer;font-family:var(--font-mono)" onclick="addEduMeta(' + idx + ')">+</button>' : ''}
-      </div>
-      <div class="edu-details" data-editable contenteditable="${editing}">${esc(item.details)}</div>
-      <div class="edit-actions">
-        <button class="btn-del" onclick="removeEduItem(${idx})">删除</button>
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('eduGrid').innerHTML = data.education.map(function (item) {
+    return [
+      '<div class="edu-card">',
+      '  <div class="edu-icon">' + (icons[item.icon] || icons.graduation) + '</div>',
+      '  <div class="edu-degree">' + esc(item.degree) + '</div>',
+      '  <div class="edu-school">' + esc(item.school) + ' · ' + esc(item.location) + '</div>',
+      '  <div class="edu-date">' + esc(item.date) + '</div>',
+      '  <div class="edu-meta">' + item.meta.map(function (m) {
+        return '<span class="edu-meta-item">' + esc(m) + '</span>';
+      }).join('') + '</div>',
+      '  <div class="edu-details">' + esc(item.details) + '</div>',
+      '</div>'
+    ].join('');
+  }).join('');
 }
 
 function renderCertificates() {
-  const container = document.getElementById('certGrid');
-  container.innerHTML = data.certificates.map((item, idx) => `
-    <div class="cert-card">
-      <div class="cert-badge">${icons.award}</div>
-      <div class="cert-info">
-        <div class="cert-name" data-editable contenteditable="${editing}">${esc(item.name)}</div>
-        <div class="cert-issuer" data-editable contenteditable="${editing}">${esc(item.issuer)}</div>
-        <div class="cert-date" data-editable contenteditable="${editing}">${esc(item.date)}</div>
-        ${item.link ? '<a href="' + esc(item.link) + '" target="_blank" class="cert-link" data-editable contenteditable="' + editing + '">' + icons.external + ' View credential</a>' : ''}
-        <div class="edit-actions">
-          <button class="btn-del" onclick="removeCertItem(${idx})">删除</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('certGrid').innerHTML = data.certificates.map(function (item) {
+    return [
+      '<div class="cert-card">',
+      '  <div class="cert-badge">' + icons.award + '</div>',
+      '  <div class="cert-info">',
+      '    <div class="cert-name">' + esc(item.name) + '</div>',
+      '    <div class="cert-issuer">' + esc(item.issuer) + '</div>',
+      '    <div class="cert-date">' + esc(item.date) + '</div>',
+      (item.link ? '    <a href="' + esc(item.link) + '" target="_blank" rel="noopener" class="cert-link">' + icons.external + ' View credential</a>' : ''),
+      '  </div>',
+      '</div>'
+    ].join('');
+  }).join('');
 }
 
 function renderCompanies() {
-  const container = document.getElementById('companyGrid');
-  container.innerHTML = data.companies.map((item, idx) => `
-    <div class="cert-card">
-      <div class="cert-badge">${icons.award}</div>
-      <div class="cert-info">
-        <div class="cert-name" data-editable contenteditable="${editing}">${esc(item.name)}</div>
-        <div class="cert-issuer" data-editable contenteditable="${editing}">${esc(item.department)}</div>
-        <div class="cert-date" data-editable contenteditable="${editing}">${esc(item.date)}</div>
-        <div class="edit-actions">
-          <button class="btn-del" onclick="removeCompanyItem(${idx})">删除</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('companyGrid').innerHTML = data.companies.map(function (item) {
+    return [
+      '<div class="cert-card">',
+      '  <div class="cert-badge">' + icons.award + '</div>',
+      '  <div class="cert-info">',
+      '    <div class="cert-name">' + esc(item.name) + '</div>',
+      '    <div class="cert-issuer">' + esc(item.department) + '</div>',
+      '    <div class="cert-date">' + esc(item.date) + '</div>',
+      '  </div>',
+      '</div>'
+    ].join('');
+  }).join('');
 }
 
 function renderSkillCats() {
-  const container = document.getElementById('skillCats');
-  container.innerHTML = data.skillCats.map((cat, ci) => `
-    <div>
-      <div class="skill-cat-label" data-editable contenteditable="${editing}">${esc(cat.label)}</div>
-      <div class="skill-cat-items">
-        ${cat.items.map((item, ii) => `
-          <span class="skill-cat-item" data-editable contenteditable="${editing}">${esc(item)}${editing ? '<span style="display:inline;margin-left:6px;color:#c0392b;cursor:pointer;font-size:0.8rem" onclick="removeSkillItem(' + ci + ',' + ii + ')">&times;</span>' : ''}</span>
-        `).join('')}
-        ${editing ? '<button class="btn-add-tl" style="padding:8px 18px;border-radius:8px;font-size:0.8rem;background:transparent;border:1px dashed rgba(196,131,42,0.4);color:var(--accent);cursor:pointer;font-family:var(--font-body)" onclick="addSkillItem(' + ci + ')">+ Add</button>' : ''}
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('skillCats').innerHTML = data.skillCats.map(function (cat) {
+    return [
+      '<div>',
+      '  <div class="skill-cat-label">' + esc(cat.label) + '</div>',
+      '  <div class="skill-cat-items">' + cat.items.map(function (it) {
+        return '<span class="skill-cat-item">' + esc(it) + '</span>';
+      }).join('') + '</div>',
+      '</div>'
+    ].join('');
+  }).join('');
 }
 
-function updateEditable() {
-  document.querySelectorAll('[data-editable]').forEach(el => {
-    el.contentEditable = editing ? 'true' : 'false';
-  });
-  const btn = document.getElementById('btnEdit');
-  if (editing) {
-    btn.textContent = '✅ 完成';
-    btn.classList.add('active');
-    document.body.classList.add('editing');
-  } else {
-    btn.textContent = '✏️ 编辑';
-    btn.classList.remove('active');
-    document.body.classList.remove('editing');
-  }
-}
-
-// ========== EDIT ==========
-function toggleEdit() {
-  if (editing) saveAll();
-  editing = !editing;
-  renderAll();
-}
-
-function saveAll() {
-  // Hero
-  data.hero.name = document.querySelector('.sidebar-name').textContent.trim() || data.hero.name;
-  data.hero.role = document.querySelector('.sidebar-role').textContent.trim();
-  data.hero.bio = document.querySelector('.sidebar-bio').textContent.trim();
-  data.hero.location = document.querySelector('.sidebar-info .sidebar-info-item:nth-child(1) span').textContent.trim();
-  data.hero.email = document.querySelector('.sidebar-info .sidebar-info-item:nth-child(2) a').textContent.trim();
-  data.hero.phone = document.querySelector('.sidebar-info .sidebar-info-item:nth-child(3) a').textContent.trim();
-
-  // Sidebar skills
-  data.sidebarSkills = Array.from(document.querySelectorAll('#sidebarSkills .sidebar-skill')).map(s => s.textContent.replace(/×.*$/, '').trim()).filter(Boolean);
-
-  // Section titles
-  data.sectionTitles.timelineLabel = document.querySelector('.section-label').textContent.trim();
-  data.sectionTitles.timelineHeading = document.querySelector('.section-heading').textContent.trim();
-  data.sectionTitles.eduLabel = document.querySelector('.edu-section .section-label').textContent.trim();
-  data.sectionTitles.eduHeading = document.querySelector('.edu-section .section-heading').textContent.trim();
-  data.sectionTitles.certLabel = document.querySelector('.cert-section .section-label').textContent.trim();
-  data.sectionTitles.certHeading = document.querySelector('.cert-section .section-heading').textContent.trim();
-  data.sectionTitles.skillsLabel = document.querySelector('.skills-section-main .section-label').textContent.trim();
-  data.sectionTitles.skillsHeading = document.querySelector('.skills-section-main .section-heading').textContent.trim();
-
-  // Timeline
-  data.timeline = Array.from(document.querySelectorAll('.tl-card')).map(card => ({
-    icon: data.timeline[Array.from(card.closest('#timelineList').children).indexOf(card.closest('.tl-item'))]?.icon || 'briefcase',
-    date: card.querySelector('.tl-date').textContent.trim(),
-    title: card.querySelector('.tl-title').textContent.trim(),
-    subtitle: card.querySelector('.tl-subtitle').textContent.trim(),
-    desc: card.querySelector('.tl-desc').textContent.trim()
-  }));
-
-  // Education
-  data.education = Array.from(document.querySelectorAll('#eduGrid .edu-card')).map((card, idx) => ({
-    icon: data.education[idx]?.icon || 'graduation',
-    degree: card.querySelector('.edu-degree').textContent.trim(),
-    school: (card.querySelector('.edu-school').textContent.match(/^(.+?) ·/) || [''])[1] || card.querySelector('.edu-school').textContent.trim(),
-    location: (card.querySelector('.edu-school').textContent.match(/· (.+)$/) || ['',''])[1] || '',
-    date: card.querySelector('.edu-date').textContent.trim(),
-    meta: Array.from(card.querySelectorAll('.edu-meta-item')).map(m => m.textContent.replace(/×.*$/, '').trim()).filter(Boolean),
-    details: card.querySelector('.edu-details').textContent.trim()
-  }));
-
-  // Certificates
-  data.certificates = Array.from(document.querySelectorAll('#certGrid .cert-card')).map(card => ({
-    name: card.querySelector('.cert-name').textContent.trim(),
-    issuer: card.querySelector('.cert-issuer').textContent.trim(),
-    date: card.querySelector('.cert-date').textContent.trim(),
-    link: card.querySelector('.cert-link')?.getAttribute('href') || '#'
-  }));
-  data.companies = Array.from(document.querySelectorAll('#companyGrid .cert-card')).map(card => ({
-    name: card.querySelector('.cert-name').textContent.trim(),
-    department: card.querySelector('.cert-issuer').textContent.trim(),
-    date: card.querySelector('.cert-date').textContent.trim()
-  }));
-
-  // Skill cats
-  data.skillCats = Array.from(document.querySelectorAll('#skillCats > div')).map(div => ({
-    label: div.querySelector('.skill-cat-label').textContent.trim(),
-    items: Array.from(div.querySelectorAll('.skill-cat-item')).map(s => s.textContent.replace(/×.*$/, '').trim()).filter(Boolean)
-  }));
-}
-
-// Mutations
-function addTimelineItem() {
-  data.timeline.push({ icon: 'briefcase', date: '2024 – Present', title: 'New Position', subtitle: 'Company · Location', desc: 'Description of your role and achievements.' });
-  saveAll();
-  renderAll();
-}
-
-function removeTimelineItem(idx) {
-  if (confirm('Delete this entry?')) { data.timeline.splice(idx, 1); saveAll(); renderAll(); }
-}
-
-function addEduItem() {
-  data.education.push({ icon: 'graduation', degree: 'Degree Name', school: 'University', location: 'City, ST', date: '2020 – 2024', meta: ['GPA 4.0'], details: 'Description of your studies, thesis, and achievements.' });
-  saveAll();
-  renderAll();
-}
-
-function removeEduItem(idx) {
-  if (confirm('Delete this education entry?')) { data.education.splice(idx, 1); saveAll(); renderAll(); }
-}
-
-function addEduMeta(idx) {
-  const s = prompt('Meta label (e.g. GPA 4.0, Dean\'s List):');
-  if (s?.trim()) { data.education[idx].meta.push(s.trim()); saveAll(); renderAll(); }
-}
-
-function addCertItem() {
-  data.certificates.push({ name: 'Certificate Name', issuer: 'Issuing Organization', date: '2024', link: '#' });
-  saveAll();
-  renderAll();
-}
-
-function removeCertItem(idx) {
-  if (confirm('Delete this certificate?')) { data.certificates.splice(idx, 1); saveAll(); renderAll(); }
-}
-
-function removeCompanyItem(idx) {
-  if (confirm('Delete this company?')) { data.companies.splice(idx, 1); saveAll(); renderAll(); }
-}
-
-function addSidebarSkill() {
-  const s = prompt('Skill name:');
-  if (s?.trim()) { data.sidebarSkills.push(s.trim()); saveAll(); renderAll(); }
-}
-
-function removeSidebarSkill(idx) {
-  data.sidebarSkills.splice(idx, 1); saveAll(); renderAll();
-}
-
-function addSkillItem(ci) {
-  const s = prompt('Item name:');
-  if (s?.trim()) { data.skillCats[ci].items.push(s.trim()); saveAll(); renderAll(); }
-}
-
-function removeSkillItem(ci, ii) {
-  data.skillCats[ci].items.splice(ii, 1); saveAll(); renderAll();
-}
-
-// ========== PDF ==========
-function exportPDF() {
-  if (editing) { saveAll(); editing = false; renderAll(); }
-  window.print();
-}
-
-// ========== UTILS ==========
-function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-
-// Init
-renderAll();
+// ========== INIT ==========
+setLang(pickLang());
 </script>
 
 </body>
