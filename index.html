@@ -311,6 +311,25 @@
     margin-bottom: 10px;
   }
 
+  .tl-project {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: rgba(196,131,42,0.12);
+    border: 1px solid rgba(196,131,42,0.3);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .tl-project-label {
+    color: rgba(196,131,42,0.65);
+  }
+
   .tl-desc {
     font-size: 0.85rem;
     color: var(--text-muted);
@@ -786,6 +805,7 @@ const I18N = {
       certHeading: '资质与认证',
       companyLabel: '公司',
       companyHeading: '工作履历',
+      projectLabel: '项目',
       skillsLabel: '技能',
       skillsHeading: '能力矩阵'
     },
@@ -795,6 +815,7 @@ const I18N = {
         date: '2024 – 2027',
         title: '技术负责人 / 团队负责人',
         subtitle: '汇丰软件开发（广东）有限公司',
+        project: '数字信贷平台（DCP）',
         desc: `多栈平台开发与系统集成
 带领团队完成 DCP 平台的业务开发，负责汇丰对公信贷系统信用评级与财报信息模块的端到端交付，技术栈覆盖 Java（Spring Boot）、React 前端与低代码平台。牵头跨部门系统集成项目，在多技术栈混合架构下打通兄弟部门间的数据与流程壁垒；基于 GCP、Kubernetes 等云原生技术栈，设计并落地多系统全链路日志追踪方案，显著提升分布式环境下的问题定位效率与运维可观测性。
 
@@ -809,6 +830,7 @@ AI 赋能研发全流程
         date: '2021 – 2023',
         title: '高级软件工程师',
         subtitle: '汇丰软件开发（广东）有限公司',
+        project: '信贷审批风险管理 API',
         desc: `主导汇丰批发信贷审批系统对外 API 建设，在已有审批系统基础上封装标准化 RESTful API，使用户摆脱多国复杂 UI 界面，通过简洁的本地化界面完成信贷申请并实现放款目标。全面负责技术选型、项目初期架构搭建、DevOps 及自动化测试体系建设。
 
 微服务架构设计
@@ -837,6 +859,7 @@ DevOps 与 CI/CD
         date: '2020',
         title: '高级软件工程师',
         subtitle: '汇丰软件开发（广东）有限公司',
+        project: '风险识别系统',
         desc: `项目初始化与技术选型
 组织并参与新项目研发，负责整体框架搭建与技术选型。基于 Spring Boot + Spring Data + React + Ant Design + SQL Server/PostgreSQL 构建项目基础架构，使用 Jenkins 搭建 CI/CD Pipeline 并基于 PCF (Pivotal Cloud Foundry) 云平台发布，实现项目开发与部署全流程自动化。
 
@@ -860,6 +883,7 @@ DevOps 与 CI/CD
         date: '2016 – 2020',
         title: '全栈工程师',
         subtitle: '天津软通动力 · 财务公司软件研发部',
+        project: '财务核心系统与集团司库',
         desc: `财务核心系统研发与集团司库交付
 
 核心系统功能开发
@@ -918,6 +942,7 @@ DevOps 与 CI/CD
       certHeading: 'Licenses & Certifications',
       companyLabel: 'Companies',
       companyHeading: 'Work History',
+      projectLabel: 'PROJECT',
       skillsLabel: 'Skills',
       skillsHeading: 'Capabilities'
     },
@@ -927,6 +952,7 @@ DevOps 与 CI/CD
         date: '2024 – 2027',
         title: 'Tech Lead / Team Lead',
         subtitle: 'HSBC Software Development (Guangdong) Limited',
+        project: 'Digital Credit Platform',
         desc: `Multi-stack platform development & system integration
 Led feature development on the DCP platform and owned end-to-end delivery of the Credit Rating and Financial Statement modules for HSBC's corporate credit system, covering Java (Spring Boot), a React front-end and low-code platforms. Headed cross-department system integration programmes, breaking down data and process silos between peer teams in a hybrid multi-stack architecture. Designed and delivered full-link log tracing across multiple systems on GCP and Kubernetes, significantly improving root-cause analysis and operational observability in a distributed environment.
 
@@ -941,6 +967,7 @@ Led the team's AI transformation: built an internal MCP Tools and Skill knowledg
         date: '2021 – 2023',
         title: 'Senior Software Engineer',
         subtitle: 'HSBC Software Development (Guangdong) Limited',
+        project: 'Credit Approval Risk Management API',
         desc: `Led the build-out of external APIs for HSBC's wholesale credit approval system, encapsulating the existing approval system behind standardised RESTful APIs so users no longer have to navigate complex multi-country UIs and can submit credit applications and reach drawdown through a simple localised interface. Owned technology selection, initial architecture, DevOps and automated testing.
 
 Microservice architecture
@@ -969,6 +996,7 @@ Delivered to wholesale credit users in India, Malaysia, Hong Kong, China and the
         date: '2020',
         title: 'Senior Software Engineer',
         subtitle: 'HSBC Software Development (Guangdong) Limited',
+        project: 'Risk Identification System',
         desc: `Project setup & technology selection
 Organised and drove new project development, owning framework setup and technology selection. Built the base architecture on Spring Boot + Spring Data + React + Ant Design + SQL Server/PostgreSQL; set up CI/CD pipelines with Jenkins and deployed on PCF (Pivotal Cloud Foundry), automating the full development-to-deployment flow.
 
@@ -992,6 +1020,7 @@ At year end, led research on switching deployment platforms, systematically stud
         date: '2016 – 2020',
         title: 'Full Stack Engineer',
         subtitle: 'iSoftStone (Tianjin) · Finance Company Software R&D',
+        project: 'Group Finance Core System & Group Treasury',
         desc: `Finance core system R&D and group treasury delivery
 
 Core system development
@@ -1150,6 +1179,7 @@ function renderTimeline() {
       '    <div class="tl-date">' + esc(item.date) + '</div>',
       '    <div class="tl-title">' + esc(item.title) + '</div>',
       '    <div class="tl-subtitle">' + esc(item.subtitle) + '</div>',
+      (item.project ? '    <div class="tl-project"><span class="tl-project-label">' + esc(data.sectionTitles.projectLabel || '') + '</span>' + esc(item.project) + '</div>' : ''),
       '    <div class="tl-desc">' + esc(item.desc) + '</div>',
       '  </div>',
       '</div>'
